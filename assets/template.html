@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Portable Microsoft Sentinel KQL reference mapped to MITRE ATT&amp;CK Enterprise.">
+  <title>Microsoft Sentinel KQL × MITRE ATT&amp;CK Cheat Sheet</title>
+  <style>
+__STYLE__
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-frame">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Microsoft Sentinel KQL cheat sheet home">
+        <span class="brand-mark" aria-hidden="true">KQ</span>
+        <span class="brand-copy">
+          <strong>Sentinel KQL × ATT&amp;CK</strong>
+          <small>Defender field reference</small>
+        </span>
+      </a>
+      <div class="search-wrap" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="search">Search the cheat sheet</label>
+        <input id="search" class="search" type="search" placeholder="Search T1059, ASIM, PowerShell, join…" autocomplete="off" spellcheck="false">
+        <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+        <button id="clearSearch" class="clear-search" type="button" hidden>Clear</button>
+      </div>
+      <div class="topbar-actions">
+        <a class="source-link" href="https://github.com/ArronJablonowski" target="_blank" rel="noopener noreferrer">Arron Jablonowski</a>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+      </div>
+    </header>
+
+    <div class="page-shell" id="top">
+      <aside class="sidebar" aria-label="Document navigation">
+        <div class="sidebar-inner">
+          <div class="sidebar-head">
+            <span>Navigate</span>
+            <button id="navToggle" class="nav-toggle" type="button" aria-expanded="true" aria-controls="navigation">Collapse</button>
+          </div>
+          <nav id="navigation">
+__NAVIGATION__
+          </nav>
+          <div class="sidebar-foot">
+            <span>ATT&amp;CK __ATTACK_RELEASE__</span>
+            <span>Reviewed __REVIEW_DATE__</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content" id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot"></span> Portable · Offline-ready · Source-linked</div>
+            <h1 id="hero-title">Hunt the behavior.<br><span>Speak fluent KQL.</span></h1>
+            <p>A field-ready Microsoft Sentinel query reference organized across the complete MITRE ATT&amp;CK Enterprise matrix. Start with syntax, choose the right telemetry, then pivot from adversary behavior to a testable hunt.</p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#enterprise-matrix">Explore ATT&amp;CK matrix</a>
+              <a class="secondary-button" href="#__SYNTAX_ANCHOR__">Open KQL syntax</a>
+            </div>
+          </div>
+          <div class="hero-terminal" aria-label="Example KQL pipeline">
+            <div class="terminal-bar"><span></span><span></span><span></span><b>hunt.kql</b></div>
+            <pre><code><i>// Reduce first. Shape last.</i>
+DeviceProcessEvents
+| where Timestamp &gt; ago(1h)
+| where FileName in~ (
+    "powershell.exe", "pwsh.exe"
+  )
+| summarize Runs=count(),
+    Hosts=dcount(DeviceId)
+    by AccountName, bin(Timestamp, 15m)
+| where Runs &gt; 5</code></pre>
+          </div>
+          <div class="metrics" aria-label="Cheat sheet coverage metrics">
+__METRIC_CARDS__
+          </div>
+        </section>
+
+        <aside class="operational-note" aria-label="Production scheduling warning">
+          <strong>Hunt cadence is not a deployable analytics-rule window.</strong>
+          <span>These are hunting starters. Fixed baseline and active lookbacks intentionally overlap; before alert conversion, narrow the current window to cadence plus measured ingestion delay and configure stable deduplication, alert grouping, or suppression.</span>
+          <a href="#03detectionengineering-schedule-lookback-and-overlap">Open scheduling guidance</a>
+        </aside>
+
+        <section class="utility-strip" aria-label="Cheat sheet controls">
+          <div>
+            <strong id="searchStatus" aria-live="polite">Showing the complete reference.</strong>
+            <span id="searchHint">Press <kbd>/</kbd> to search · <kbd>Esc</kbd> to clear</span>
+          </div>
+          <div class="utility-actions">
+            <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All content</button>
+            <button class="filter-button" type="button" data-filter="guide" aria-pressed="false">Field guides</button>
+            <button class="filter-button" type="button" data-filter="tactic" aria-pressed="false">ATT&amp;CK hunts</button>
+            <button id="resetChecklist" class="filter-button" type="button">Reset checklist</button>
+          </div>
+        </section>
+
+__ATTACK_MATRIX__
+
+        <div id="noResults" class="no-results" hidden>
+          <strong>No matching hunt found.</strong>
+          <span>Try a technique ID, table, parser, operator, or behavior.</span>
+          <button id="noResultsClear" type="button">Clear search</button>
+        </div>
+
+        <div id="documentContent">
+__CONTENT__
+        </div>
+
+        <footer class="page-footer">
+          <p>© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. MITRE ATT&amp;CK® is a registered trademark of The MITRE Corporation. This independent reference is not endorsed by Microsoft or MITRE.</p>
+          <p>Validate every query, table, parser, threshold, and field against your tenant before operational use.</p>
+          <p>Source snapshot <time datetime="__GENERATED_AT__">__GENERATED_AT__</time> · The embedded metadata records source, builder, asset, and ATT&amp;CK checksums.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script type="application/json" id="exportMetadata">__PAYLOAD__</script>
+  <script>
+__SCRIPT__
+  </script>
+</body>
+</html>
