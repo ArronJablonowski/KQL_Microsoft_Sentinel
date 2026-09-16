@@ -14,7 +14,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Persistence te
 > technique_name:: Registry Run Keys / Startup Folder
 > query_name:: Run-key value creation or modification
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_RegistryEvent`
 > asim_schemas:: RegistryEvent
 > data_connectors:: Any enabled connector with an ASIM RegistryEvent parser
@@ -25,7 +25,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Persistence te
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1547.001, asim, registry, hunting
 
 - **Detection hypothesis:** A process setting a value under Windows Run, RunOnce, or user-shell startup locations may establish execution at logon.
@@ -77,7 +77,7 @@ _Im_RegistryEvent(
 > technique_name:: Windows Service
 > query_name:: Auto-start service from a user-writable or remote path
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -88,7 +88,7 @@ _Im_RegistryEvent(
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1543.003, securityevent, service, hunting
 
 - **Detection hypothesis:** A new auto-start service loading from a user-writable directory or UNC path can provide durable execution and possibly elevated context.
@@ -141,7 +141,7 @@ SecurityEvent
 > technique_name:: Scheduled Task
 > query_name:: Boot, logon, or hidden scheduled task registration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -152,7 +152,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, execution, privilege-escalation, T1053.005, scheduled-task, hunting
 
 - **Detection hypothesis:** A newly created task triggered at boot or logon, especially when hidden, is a useful persistence lead.
@@ -210,7 +210,7 @@ SecurityEvent
 > technique_name:: Cloud Account
 > query_name:: Microsoft Entra user creation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -221,7 +221,7 @@ SecurityEvent
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1136.003, entra-id, auditlogs, cloud-account, hunting
 
 - **Detection hypothesis:** Creation of a new cloud identity by an unusual user, service principal, source, or workflow can establish persistence.
@@ -276,7 +276,7 @@ AuditLogs
 > technique_name:: Additional Cloud Credentials
 > query_name:: Credential added to an application or service principal
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -287,7 +287,7 @@ AuditLogs
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1098.001, entra-id, credentials, hunting
 
 - **Detection hypothesis:** Adding a password, key, certificate, or other credential to an existing cloud application can give an actor durable access without changing the primary owner.
@@ -345,7 +345,7 @@ AuditLogs
 > technique_name:: Additional Email Delegate Permissions
 > query_name:: Mailbox delegation granted
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft 365
@@ -356,7 +356,7 @@ AuditLogs
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1098.002, officeactivity, exchange, hunting
 
 - **Detection hypothesis:** Granting FullAccess, SendAs, or related mailbox permission can preserve access to a victim’s mail without using the victim’s password.
@@ -406,7 +406,7 @@ OfficeActivity
 > technique_name:: Web Shell
 > query_name:: Script created or modified in a web server root
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceFileEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -417,7 +417,7 @@ OfficeActivity
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1505.003, defender-xdr, file, web-shell, hunting
 
 - **Detection hypothesis:** Creation or modification of executable server-side script content inside a web root can indicate a web shell.
@@ -473,7 +473,7 @@ DeviceFileEvents
 > technique_name:: Windows Management Instrumentation Event Subscription
 > query_name:: Permanent WMI subscription creation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -484,7 +484,7 @@ DeviceFileEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1546.003, defender-xdr, wmi, hunting
 
 - **Detection hypothesis:** A command that creates WMI event filters, consumers, or bindings in `root\subscription` can establish trigger-based persistence.
@@ -536,7 +536,7 @@ DeviceProcessEvents
 > technique_name:: Local Account
 > query_name:: Local user account creation on an endpoint
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -547,7 +547,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1136.001, securityevent, local-account, windows, hunting
 
 - **Detection hypothesis:** A Windows Security event 4720 whose target domain is the reporting computer identifies creation of a local user account that could provide persistent access.
@@ -599,7 +599,7 @@ SecurityEvent
 > technique_name:: Browser Extensions
 > query_name:: Edge force-installed extension policy change
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -610,7 +610,7 @@ SecurityEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1176.001, defender-xdr, edge, browser-extension, registry, hunting
 
 - **Detection hypothesis:** A process that writes a syntactically valid extension identifier to Microsoft Edge's force-install policy can introduce browser code that users cannot remove and may provide persistent access.
@@ -666,7 +666,7 @@ DeviceRegistryEvents
 > technique_name:: IIS Components
 > query_name:: IIS module registration from a process command line
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -677,7 +677,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1505.004, defender-xdr, iis, module, hunting
 
 - **Detection hypothesis:** A process command that installs an IIS native module or adds a module to IIS configuration can register code that runs in web-worker processes and persists across requests and service restarts.
@@ -747,7 +747,7 @@ DeviceProcessEvents
 > technique_name:: Cloud Application Integration
 > query_name:: OAuth application consent or permission grant
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID
@@ -758,7 +758,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1671, auditlogs, entra-id, oauth, application-consent, hunting
 
 - **Detection hypothesis:** A successful application consent, delegated permission grant, or app-role assignment can establish durable third-party access to cloud data and services through an application integration.
@@ -830,7 +830,7 @@ AuditLogs
 > technique_name:: SSH Authorized Keys
 > query_name:: SSH authorized-keys file created or modified
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceFileEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -841,7 +841,7 @@ AuditLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1098.004, defender-xdr, ssh, authorized-keys, hunting
 
 - **Detection hypothesis:** Creation or modification of an SSH `authorized_keys` file can add a durable public-key login mechanism to a local account and should be attributable to an approved provisioning or administrative workflow.
@@ -896,7 +896,7 @@ DeviceFileEvents
 > technique_name:: Device Registration
 > query_name:: Successful Microsoft Entra device registration or addition
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -907,7 +907,7 @@ DeviceFileEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1098.005, entra-id, auditlogs, device-registration, hunting
 
 - **Detection hypothesis:** A successful device registration or directory device addition by an unexpected identity, application, source, or workflow can associate an adversary-controlled device with the tenant and provide durable access context.
@@ -973,7 +973,7 @@ AuditLogs
 > technique_name:: Domain Account
 > query_name:: Active Directory domain account creation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -984,7 +984,7 @@ AuditLogs
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1136.002, securityevent, active-directory, account-creation, hunting
 
 - **Detection hypothesis:** Windows security event 4720 on a system where the target domain differs from the local computer identifies domain-account creation that should map to an approved identity lifecycle or administrative action.
@@ -1039,7 +1039,7 @@ SecurityEvent
 > technique_name:: Multi-Factor Authentication
 > query_name:: MFA security-information or policy change
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -1050,7 +1050,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, credential-access, defense-impairment, T1556.006, entra-id, mfa, hunting
 
 - **Detection hypothesis:** Successful registration, update, deletion, default-method, per-user MFA-state, or authentication-method-policy changes can let an actor replace, weaken, or disable MFA for persistent account access.
@@ -1129,7 +1129,7 @@ AuditLogs
 > technique_name:: Systemd Service
 > query_name:: Systemd unit written and then enabled or started
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `DeviceFileEvents`, `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1140,7 +1140,7 @@ AuditLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1543.002, defender-xdr, systemd, service, hunting
 
 - **Detection hypothesis:** A systemd service unit created or modified and then explicitly enabled or started shortly afterward is a stronger persistence signal than either a unit-file write or routine `systemctl` execution alone.
@@ -1231,7 +1231,7 @@ UnitWrites
 > technique_name:: PowerShell Profile
 > query_name:: PowerShell profile script created or modified
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceFileEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1242,7 +1242,7 @@ UnitWrites
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1546.013, defender-xdr, powershell-profile, file, hunting
 
 - **Detection hypothesis:** Creation or modification of a recognized PowerShell profile file can cause attacker-selected commands to run automatically in later PowerShell sessions.
@@ -1304,7 +1304,7 @@ DeviceFileEvents
 > technique_name:: Winlogon Helper DLL
 > query_name:: Winlogon autostart value changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1315,7 +1315,7 @@ DeviceFileEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1547.004, defender-xdr, winlogon, registry, hunting
 
 - **Detection hypothesis:** A value write to Winlogon's `Shell`, `Userinit`, or notification-package configuration can introduce code that executes at user logon.
@@ -1376,7 +1376,7 @@ DeviceRegistryEvents
 > technique_name:: Port Monitors
 > query_name:: Print port monitor Driver value changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1387,7 +1387,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1547.010, defender-xdr, port-monitor, spooler, registry, hunting
 
 - **Detection hypothesis:** Writing the `Driver` value of a print port monitor registers a DLL that the print spooler can load with SYSTEM privilege during service startup.
@@ -1444,7 +1444,7 @@ DeviceRegistryEvents
 > technique_name:: Print Processors
 > query_name:: Print processor Driver value changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1455,7 +1455,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1547.012, defender-xdr, print-processor, spooler, registry, hunting
 
 - **Detection hypothesis:** Writing a print processor's `Driver` value registers a DLL for loading by the print spooler and can provide boot-persistent SYSTEM execution.
@@ -1514,7 +1514,7 @@ DeviceRegistryEvents
 > technique_name:: AppCert DLLs
 > query_name:: AppCertDlls registration value set
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1525,7 +1525,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1546.009, defender-xdr, appcertdlls, registry, hunting
 
 - **Detection hypothesis:** A nonempty value registered under `Session Manager\AppCertDlls` can cause the referenced DLL to load into processes that call common process-creation APIs.
@@ -1579,7 +1579,7 @@ DeviceRegistryEvents
 > technique_name:: AppInit DLLs
 > query_name:: AppInit DLL configured or enabled
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1590,7 +1590,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, privilege-escalation, T1546.010, defender-xdr, appinit, registry, hunting
 
 - **Detection hypothesis:** Populating `AppInit_DLLs`, enabling `LoadAppInit_DLLs`, or disabling its signed-DLL requirement can configure widespread DLL loading into processes that load `user32.dll`.
@@ -1654,7 +1654,7 @@ DeviceRegistryEvents
 > technique_name:: Active Setup
 > query_name:: Active Setup StubPath value set
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1665,7 +1665,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, persistence, T1547.014, defender-xdr, active-setup, stubpath, registry, hunting
 
 - **Detection hypothesis:** A `StubPath` value written beneath an Active Setup component can execute its command once for each user who subsequently logs on.

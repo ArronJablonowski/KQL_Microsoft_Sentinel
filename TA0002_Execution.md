@@ -14,7 +14,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Execution tech
 > technique_name:: PowerShell
 > query_name:: Encoded or download-capable PowerShell
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -25,7 +25,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Execution tech
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.001, asim, process, powershell, hunting
 
 - **Detection hypothesis:** PowerShell launched with encoded-content or network/download primitives is more likely to represent scripted payload execution than ordinary interactive administration.
@@ -79,7 +79,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Windows Command Shell
 > query_name:: Command shell launching proxy utilities
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -90,7 +90,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.003, defender-xdr, process, cmd, hunting
 
 - **Detection hypothesis:** `cmd.exe` used as a launcher for commonly abused proxy or transfer utilities is more suspicious than a standalone shell.
@@ -142,7 +142,7 @@ DeviceProcessEvents
 > technique_name:: Windows Management Instrumentation
 > query_name:: WMI process creation from the command line
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -153,7 +153,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1047, securityevent, wmi, hunting
 
 - **Detection hypothesis:** A process-creation command issued through `wmic` or the `Win32_Process` class can indicate local or remote WMI execution.
@@ -206,7 +206,7 @@ SecurityEvent
 > technique_name:: Scheduled Task
 > query_name:: Suspicious executable in a newly registered task
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -217,7 +217,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1053.005, securityevent, scheduled-task, hunting
 
 - **Detection hypothesis:** A newly registered task whose XML action launches a scripting or proxy-execution utility is a useful execution lead.
@@ -274,7 +274,7 @@ SecurityEvent
 > technique_name:: Service Execution
 > query_name:: Service creation with a command interpreter
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -285,7 +285,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1569.002, securityevent, service, hunting
 
 - **Detection hypothesis:** A newly installed service that directly launches a command interpreter, proxy binary, or UNC-hosted executable may be an execution mechanism.
@@ -336,7 +336,7 @@ SecurityEvent
 > technique_name:: MSBuild
 > query_name:: MSBuild with inline task or unusual ancestry
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -347,7 +347,7 @@ SecurityEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1127.001, defender-xdr, msbuild, hunting
 
 - **Detection hypothesis:** MSBuild executing inline tasks, remote content, or from ancestry outside normal development/build tooling can indicate proxy execution.
@@ -400,7 +400,7 @@ DeviceProcessEvents
 > technique_name:: BITS Jobs
 > query_name:: BITS transfer launched from a process command line
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -411,7 +411,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1197, stealth, persistence, asim, bits, hunting
 
 - **Detection hypothesis:** Command-line creation of a BITS transfer referencing a remote URL can stage or execute content outside normal browser and update workflows.
@@ -464,7 +464,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Python
 > query_name:: Python one-liner with network or decoding primitives
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -475,7 +475,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.006, defender-xdr, python, hunting
 
 - **Detection hypothesis:** A Python one-liner containing network, decoding, or direct-execution primitives may represent script-based payload execution.
@@ -527,7 +527,7 @@ DeviceProcessEvents
 > technique_name:: JavaScript
 > query_name:: JavaScript interpreter execution from a risky context
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -538,7 +538,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.007, defender-xdr, javascript, hunting
 
 - **Detection hypothesis:** JavaScript executed through an operating-system interpreter from a user-writable or remote path, unusual parent, or obfuscated command line can represent payload execution outside normal development and administration.
@@ -608,7 +608,7 @@ DeviceProcessEvents
 > technique_name:: Deploy Container
 > query_name:: Privileged or host-integrated container deployment
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAudit
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings using resource-specific tables
@@ -619,7 +619,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1610, aksaudit, kubernetes, container, hunting
 
 - **Detection hypothesis:** A successful workload deployment that requests privileged execution, host namespaces, or a host-path mount can provide adversary-controlled code access to a cluster or node.
@@ -692,7 +692,7 @@ AKSAudit
 > technique_name:: Cloud Administration Command
 > query_name:: Successful Azure VM Run Command operation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -703,7 +703,7 @@ AKSAudit
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1651, azureactivity, run-command, iaas, hunting
 
 - **Detection hypothesis:** A successful Azure Run Command action by an unexpected caller, source address, or automation identity can represent remote code execution through the cloud management plane.
@@ -760,7 +760,7 @@ AzureActivity
 > technique_name:: Poisoned Pipeline Execution
 > query_name:: Pipeline change followed by deployment execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureDevOpsAuditing
 > asim_schemas:: None
 > data_connectors:: Azure DevOps audit stream to Azure Monitor Logs
@@ -771,7 +771,7 @@ AzureActivity
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1677, azure-devops, cicd, pipeline, hunting
 
 - **Detection hypothesis:** A pipeline created or modified and then deployed shortly afterward—especially by an unusual actor or source—can indicate execution of attacker-injected CI/CD logic.
@@ -852,7 +852,7 @@ PipelineChanges
 > technique_name:: Unix Shell
 > query_name:: Unix shell launched by a network-facing service
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -863,7 +863,7 @@ PipelineChanges
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.004, defender-xdr, unix-shell, network-service, hunting
 
 - **Detection hypothesis:** A Unix shell spawned directly by a network-facing service is more likely to represent command execution through an exploited application or abused service than ordinary interactive shell use.
@@ -922,7 +922,7 @@ DeviceProcessEvents
 > technique_name:: Container Administration Command
 > query_name:: Successful Kubernetes pod exec request
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAuditAdmin
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings with resource-specific audit tables
@@ -933,7 +933,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1609, aks, kubernetes, pods-exec, hunting
 
 - **Detection hypothesis:** A successful Kubernetes API request to the `pods/exec` subresource can represent command execution through the cluster administration plane, particularly when the user, source, namespace, or pod is unusual.
@@ -995,7 +995,7 @@ AKSAuditAdmin
 > technique_name:: Malicious File
 > query_name:: Delivered email attachment executed on an endpoint
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `EmailAttachmentInfo`, `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Office 365; Microsoft Defender for Endpoint
@@ -1006,7 +1006,7 @@ AKSAuditAdmin
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1204.002, defender-xdr, email-attachment, process, hunting
 
 - **Detection hypothesis:** Execution of the exact SHA-256 delivered to the executing user's mailbox is strong evidence that an email attachment reached an endpoint and was opened as executable content.
@@ -1077,7 +1077,7 @@ DeliveredAttachments
 > technique_name:: DLL
 > query_name:: Rare untrusted DLL loaded from a user-writable path
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `DeviceImageLoadEvents`, `DeviceFileCertificateInfo`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1088,7 +1088,7 @@ DeliveredAttachments
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, stealth, T1574.001, defender-xdr, dll, image-load, hunting
 
 - **Detection hypothesis:** A low-prevalence DLL loaded from a user-writable Windows path without a trusted signature is more likely to represent DLL side-loading, search-order hijacking, or phantom DLL abuse than a common application dependency.
@@ -1170,7 +1170,7 @@ DeviceImageLoadEvents
 > technique_name:: Cron
 > query_name:: Cron daemon launching a command from a writable path
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1181,7 +1181,7 @@ DeviceImageLoadEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, persistence, T1053.003, defender-xdr, cron, process, hunting
 
 - **Detection hypothesis:** A process launched by `cron` or `crond` that executes content from a broadly writable transient directory is more suspicious than a scheduled command from a managed system or application path.
@@ -1239,7 +1239,7 @@ DeviceProcessEvents
 > technique_name:: Visual Basic
 > query_name:: Windows Script Host executes a Visual Basic script from a risky location
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1250,7 +1250,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.005, defender-xdr, visual-basic, vbscript, hunting
 
 - **Detection hypothesis:** Windows Script Host executing a `.vbs` or encoded `.vbe` artifact from a user-writable, temporary, remote, or web-referenced location is more suspicious than execution of a managed local script.
@@ -1312,7 +1312,7 @@ DeviceProcessEvents
 > technique_name:: AutoHotKey & AutoIT
 > query_name:: AutoHotKey or AutoIT interpreter executes a script artifact
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1323,7 +1323,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.010, defender-xdr, autohotkey, autoit, hunting
 
 - **Detection hypothesis:** An AutoHotKey or AutoIT interpreter receiving an explicit script artifact is direct evidence of these interpreters being used for execution and deserves review when the workflow is not approved automation.
@@ -1382,7 +1382,7 @@ DeviceProcessEvents
 > technique_name:: Container CLI/API
 > query_name:: Container client executes a command inside a running container
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1393,7 +1393,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1059.013, defender-xdr, docker, podman, container, hunting
 
 - **Detection hypothesis:** A container management client issuing an explicit `exec` subcommand is direct evidence of command execution inside an existing container and should be reconciled with approved administration.
@@ -1454,7 +1454,7 @@ DeviceProcessEvents
 > technique_name:: Container Orchestration Job
 > query_name:: Kubernetes Job or CronJob created
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAudit
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings with the resource-specific AKSAudit table
@@ -1465,7 +1465,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, persistence, T1053.007, aksaudit, kubernetes, job, cronjob, hunting
 
 - **Detection hypothesis:** A successful Kubernetes API creation of a Job or CronJob is direct evidence that a workload has been scheduled for immediate or recurring execution and should be attributable to an approved deployment path.
@@ -1539,7 +1539,7 @@ AKSAudit
 > technique_name:: Serverless Execution
 > query_name:: AWS Lambda function invoked through an API call
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AWSCloudTrail
 > asim_schemas:: None
 > data_connectors:: Amazon Web Services S3 connector with CloudTrail Lambda data events enabled
@@ -1550,7 +1550,7 @@ AKSAudit
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, T1648, awscloudtrail, lambda, serverless, hunting
 
 - **Detection hypothesis:** A successful Lambda `Invoke` API event is direct control-plane evidence that code in a serverless function was requested to execute and should match an expected caller-to-function path.

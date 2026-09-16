@@ -16,7 +16,7 @@
 > technique_name:: Archive via Utility
 > query_name:: Archive utility collecting user or business data
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -27,7 +27,7 @@
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Archive
 
 * Detection hypothesis: Archive utilities targeting profile, mail, document, source-code, or shared-data paths can indicate adversary preparation of collected data.
@@ -75,7 +75,7 @@ The query selects native and third-party archive tools, then requires command-li
 > technique_name:: Local Data Staging
 > query_name:: Staging-file burst in shared or temporary paths
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -86,7 +86,7 @@ The query selects native and third-party archive tools, then requires command-li
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Staging
 
 * Detection hypothesis: A process rapidly creating several archives, database copies, or dump files in broadly writable staging paths may be consolidating collected data.
@@ -143,7 +143,7 @@ The hunt filters file creation to likely staging formats and writable locations,
 > technique_name:: Screen Capture
 > query_name:: Screen-capture utility or scripted capture
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -154,7 +154,7 @@ The hunt filters file creation to likely staging formats and writable locations,
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Screen_Capture
 
 * Detection hypothesis: Native screenshot tools or scriptable graphics APIs launched from shells, interpreters, or unusual parents may be collecting screen content.
@@ -202,7 +202,7 @@ The query combines well-known screenshot executable names with script and API st
 > technique_name:: Email Forwarding Rule
 > query_name:: Mailbox rule forwarding or redirecting messages
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -213,7 +213,7 @@ The query combines well-known screenshot executable names with script and API st
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Exchange
 
 * Detection hypothesis: Creation or modification of an inbox rule that forwards, redirects, or forwards messages as attachments can provide persistent collection of mailbox content.
@@ -261,7 +261,7 @@ The query filters Exchange rule-management operations and requires forwarding-re
 > technique_name:: Data from Cloud Storage
 > query_name:: High-volume SharePoint or OneDrive downloads
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -272,7 +272,7 @@ The query filters Exchange rule-management operations and requires forwarding-re
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, SharePoint, OneDrive
 
 * Detection hypothesis: A user and IP downloading many distinct files from SharePoint or OneDrive in a short window can indicate bulk cloud-data collection.
@@ -330,7 +330,7 @@ The query groups cloud-file download events by user, client IP, and fifteen-minu
 > technique_name:: Clipboard Data
 > query_name:: Script or utility reading clipboard contents
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -341,7 +341,7 @@ The query groups cloud-file download events by user, client IP, and fifteen-minu
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Clipboard
 
 * Detection hypothesis: Command-line access to clipboard APIs or utilities from a script interpreter can indicate collection of passwords, tokens, or copied business data.
@@ -389,7 +389,7 @@ The hunt combines platform clipboard utilities with common PowerShell, .NET, Pyt
 > technique_name:: Data from Local System
 > query_name:: Command-line access to sensitive local data
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -400,7 +400,7 @@ The hunt combines platform clipboard utilities with common PowerShell, .NET, Pyt
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Local_Data
 
 * Detection hypothesis: Shell and file-copy utilities explicitly targeting browser data, mail stores, SSH material, cloud credentials, or local databases may reveal local collection.
@@ -447,7 +447,7 @@ The query requires both a general-purpose shell or file utility and a command-li
 > technique_name:: Data from Network Shared Drive
 > query_name:: Sensitive-file access across network shares
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -458,7 +458,7 @@ The query requires both a general-purpose shell or file utility and a command-li
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Network_Share
 
 * Detection hypothesis: One account and source enumerating or accessing many document, database, archive, or mail files across a network share can indicate collection from shared storage.
@@ -515,7 +515,7 @@ The hunt filters share-access events to commonly valuable file formats and measu
 > technique_name:: Remote Data Staging
 > query_name:: Remote source writes a high-volume file set to one shared destination
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -526,7 +526,7 @@ The hunt filters share-access events to commonly valuable file formats and measu
 > schedule:: Interactive hunt only; bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Remote_Staging, SMB, NFS
 
 * Detection hypothesis: One remote system writing a large, diverse set of files into a central share in a short period can indicate collection from multiple systems being staged before exfiltration.
@@ -591,7 +591,7 @@ The hunt restricts events to remotely attributed SMB or NFS writes, first collap
 > technique_name:: Remote Email Collection
 > query_name:: Unmanaged or external MailItemsAccessed activity
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; interactive investigation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); interactive investigation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -602,7 +602,7 @@ The hunt restricts events to remotely attributed SMB or NFS writes, first collap
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Email_Collection, MailItemsAccessed
 
 * Detection hypothesis: Concentrated mailbox-item access from an unmanaged, external, or unusual client context can indicate remote collection through Exchange Online protocols or APIs.
@@ -672,7 +672,7 @@ The query extracts `MailAccessType` from the documented operation-property pair,
 > technique_name:: Databases
 > query_name:: High-volume read activity in Azure SQL audit records
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureDiagnostics
 > asim_schemas:: None
 > data_connectors:: Azure SQL diagnostic settings with SQL auditing
@@ -683,7 +683,7 @@ The query extracts `MailAccessType` from the documented operation-property pair,
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Database, Azure_SQL
 
 * Detection hypothesis: A principal or source address suddenly issuing many permission-authorized read statements, retrieving a large positive row count, or reaching several Azure SQL databases may be mining a data repository.
@@ -750,7 +750,7 @@ After projecting tenant-variable Azure SQL audit fields safely, the query restri
 > technique_name:: Network Device Configuration Dump
 > query_name:: Configuration-read command accounting across network devices
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via AMA with network-device or AAA command accounting
@@ -761,7 +761,7 @@ After projecting tenant-variable Azure SQL audit fields safely, the query restri
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Network_Device, Configuration
 
 * Detection hypothesis: An interactive identity successfully reading configuration on one or several network devices can indicate collection of topology, credentials, access rules, and other sensitive device state.
@@ -823,7 +823,7 @@ The query requires a configuration-display command, command-accounting context, 
 > technique_name:: Messaging Applications
 > query_name:: Burst of Microsoft Graph chat and message retrieval
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365 with Microsoft Teams audit events
@@ -834,7 +834,7 @@ The query requires a configuration-display command, command-accounting context, 
 > schedule:: Interactive hunt only; measure Teams audit delay and bound the active window before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Messaging_Applications, Microsoft_Teams, Microsoft_Graph
 
 * Detection hypothesis: A user or application retrieving many Microsoft Teams chats, messages, or hosted message objects through Microsoft Graph in one hour can indicate mining a messaging repository for sensitive information.
@@ -902,7 +902,7 @@ The hunt limits the data to documented Graph retrieval operations, normalizes a 
 > technique_name:: SNMP (MIB Dump)
 > query_name:: Repeated SNMP MIB traversal requests in device audit logs
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable only after vendor-specific parsing
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable only after vendor-specific parsing
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via AMA from SNMP agents, managers, or network security devices that log PDU operation and OID
@@ -913,7 +913,7 @@ The hunt limits the data to documented Graph retrieval operations, normalizes a 
 > schedule:: Interactive hunt until vendor message formats, source extraction, and response semantics are validated
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, SNMP, MIB, Syslog
 
 * Detection hypothesis: Many SNMP GETNEXT or GETBULK operations traversing multiple OIDs from one management source in a short window can indicate an attempted MIB dump.
@@ -983,7 +983,7 @@ The query requires an explicit traversal PDU and OID-like value, extracts likely
 > technique_name:: Browser Session Hijacking
 > query_name:: Browser launched with remote-debugging control enabled
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -994,7 +994,7 @@ The query requires an explicit traversal PDU and OID-like value, extracts likely
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Browser_Session_Hijacking, Remote_Debugging
 
 * Detection hypothesis: Launching a browser with a remote-debugging endpoint or pipe can expose the authenticated browser context to another process and enable collection through session hijacking.
@@ -1048,7 +1048,7 @@ The hunt restricts activity to common browser executables and requires a Chromiu
 > technique_name:: Keylogging
 > query_name:: Script-visible keyboard hook or raw input capture primitives
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1059,7 +1059,7 @@ The hunt restricts activity to common browser executables and requires a Chromiu
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Keylogging, Keyboard_Hook, Raw_Input
 
 * Detection hypothesis: A script interpreter launched with explicit keyboard polling, low-level hook, keyboard-listener, or raw Linux input-device primitives can indicate keylogging logic.
@@ -1125,7 +1125,7 @@ The query requires interpreter-specific combinations: Windows keyboard APIs plus
 > technique_name:: Data from Removable Media
 > query_name:: Explicit copy from a recently mounted USB volume
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables DeviceEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1136,7 +1136,7 @@ The query requires interpreter-specific combinations: Windows keyboard APIs plus
 > schedule:: Interactive hunt only; validate USB field population and command parsing before building a cadence-bounded rule
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Removable_Media, USB, Copy_Command, Mount_Correlation
 
 * Detection hypothesis: A native copy command whose parsed source volume matches a USB drive mounted on the same endpoint shortly beforehand can indicate collection of data from removable media.
@@ -1222,7 +1222,7 @@ The query parses the USB volume from a mount event, independently extracts the f
 > technique_name:: Local Email Collection
 > query_name:: Outlook data file staged outside standard mail-store paths
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1233,7 +1233,7 @@ The query parses the USB volume from a mount event, independently extracts the f
 > schedule:: Interactive hunt only; establish organization-specific Outlook store paths and backup exclusions before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Local_Email_Collection, Outlook, PST, OST, Staging
 
 * Detection hypothesis: A non-Outlook process creating or renaming a substantial PST or OST outside common Outlook data locations may be staging locally stored email for later access or exfiltration.
@@ -1299,7 +1299,7 @@ The hunt selects new or renamed PST/OST artifacts of at least one MiB, removes t
 > technique_name:: Code Repositories
 > query_name:: Burst of GitHub repository retrieval events
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: GitHubAuditLogsV2_CL
 > asim_schemas:: None
 > data_connectors:: GitHub Enterprise Audit Log via Codeless Connector Framework
@@ -1310,7 +1310,7 @@ The hunt selects new or renamed PST/OST artifacts of at least one MiB, removes t
 > schedule:: Interactive hunt only; validate Git-event availability, connector schema, actor baselines, and repository thresholds before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Collection, Code_Repositories, GitHub, Clone, Fetch, Download_Zip
 
 * Detection hypothesis: One GitHub actor retrieving several repositories or repeatedly cloning, fetching, or downloading source archives in a short interval may be collecting code and embedded organizational information.

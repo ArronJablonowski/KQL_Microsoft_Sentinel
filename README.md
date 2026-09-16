@@ -9,6 +9,7 @@ The project follows the practical structure of [ArronJablonowski/CQL_Mapped_to_M
 - A single-file, responsive HTML cheat sheet that works offline
 - The complete active Enterprise ATT&CK v19.2 matrix: 15 tactics, 222 top-level techniques, and 475 sub-techniques
 - 291 searchable, copyable KQL hunting starters mapped to 288 distinct active ATT&CK techniques and sub-techniques
+- Defender portal execution metadata on every hunt, distinguishing native Defender XDR, Sentinel workspace, and mixed-data queries
 - At least 15 hunting starters in every Enterprise tactic, with explicit conditional-telemetry notes where direct visibility is unavailable
 - Separate field guides for KQL syntax, Sentinel telemetry, and detection engineering
 - Obsidian-friendly Markdown, organized by tactic
@@ -93,11 +94,15 @@ TA0040_Impact.md
 
 Each hunt section declares its ATT&CK mapping, execution surface, tables/parsers, connector assumptions, required fields, entities, lookback, schedule guidance, confidence, validation state, tuning considerations, and primary sources.
 
-## Important compatibility notes
+## Microsoft Defender portal compatibility
 
-- KQL capabilities differ between Log Analytics, scheduled/NRT analytics rules, Defender Advanced Hunting/custom detections, Basic/Auxiliary tables, and the Sentinel data lake. Each example names its intended surface.
+- Microsoft Sentinel tables, queries, and workspace functions remain available in Advanced Hunting after workspace onboarding; the KQL language is not replaced. The data-plane schema still matters.
+- Every hunt now names Microsoft Defender portal Advanced Hunting and declares native Defender XDR data, connected Sentinel workspace data, or both.
 - Treat each `schedule` value as hunt-cadence/source-window guidance, not a drop-in analytics-rule configuration. Fixed baseline and active windows often overlap by design; before alert conversion, narrow the current branch to cadence plus measured ingestion delay and configure a stable deduplication key, alert grouping, or suppression.
-- Defender Advanced Hunting tables normally use `Timestamp`; Log Analytics tables normally use `TimeGenerated`. Do not swap them without adapting the query.
+- Native Defender Advanced Hunting tables normally use `Timestamp`; connected Log Analytics tables normally retain `TimeGenerated`. Do not swap them without selecting the matching table schema.
+- The builder rejects retired Advanced Hunting identifiers (`AADSignInEventsBeta`, `AADSpnSignInEventsBeta`, `AIAgentsInfo`, `AadDeviceId`, and `SourceProvider`) and unscoped `search *` / `union *` queries.
+- These are hunting starters. A Defender custom detection should additionally preserve the recommended event columns (`Timestamp` or `TimeGenerated`, `ReportId`, and `DeviceId` for endpoint data), a strong asset identifier, and `SentinelScope_CF` when scoping is configured.
+- Auxiliary-plan tables are not exposed through Advanced Hunting after Sentinel data-lake onboarding; use the data-lake exploration surface for those tables.
 - `ThreatIntelIndicators` and `ThreatIntelObjects` are current. The legacy `ThreatIntelligenceIndicator` table stopped receiving new ingestion after 2025-07-31.
 - ATT&CK v19 split the former Defense Evasion tactic into **Stealth (TA0005)** and **Defense Impairment (TA0112)**. Older IDs and tactic labels should be migrated through MITRE's official crosswalk.
 - [Microsoft Sentinel support in the Azure portal ends after 2027-03-31](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal); the Microsoft Defender portal is the primary forward path.
@@ -118,6 +123,8 @@ These queries are hunting starters, not universal production detections. “Synt
 - [Kusto Query Language documentation](https://learn.microsoft.com/en-us/kusto/query/)
 - [KQL quick reference](https://learn.microsoft.com/en-us/kusto/query/kql-quick-reference?view=microsoft-sentinel)
 - [Microsoft Sentinel documentation](https://learn.microsoft.com/en-us/azure/sentinel/)
+- [Advanced Hunting with Microsoft Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender)
+- [Defender custom detection rules](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules)
 - [Microsoft Sentinel ASIM](https://learn.microsoft.com/en-us/azure/sentinel/normalization)
 - [Microsoft Sentinel GitHub repository](https://github.com/Azure/Azure-Sentinel)
 - [MITRE ATT&CK Enterprise matrix](https://attack.mitre.org/matrices/enterprise/)

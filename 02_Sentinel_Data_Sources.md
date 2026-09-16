@@ -4,6 +4,34 @@
 
 > Purpose: Choose the correct query surface, time column, table or ASIM parser, connector, and result contract before writing detection logic. A valid KQL statement can still be wrong for the place where it runs.
 
+## Defender portal compatibility first
+
+Microsoft Sentinel workspace tables, saved queries, and workspace functions are
+available from **Advanced Hunting** after the workspace is onboarded to the
+Microsoft Defender portal. The query language is still KQL; compatibility is
+primarily a question of selecting the correct data plane and schema, not
+translating the language.
+
+This project labels every hunt as one of these contracts:
+
+| Contract | Time column | What it means |
+|---|---|---|
+| Defender XDR data | `Timestamp` | The query uses the native Advanced Hunting schema (`Device*`, native `Email*`, `Identity*`, and similar tables) |
+| Microsoft Sentinel workspace data | `TimeGenerated` | The query uses a Log Analytics table exposed in Defender portal Advanced Hunting |
+| Defender XDR + Sentinel workspace data | Both, inside their respective legs | The query correlates native Defender telemetry with a connected workspace table |
+
+Do not globally replace `TimeGenerated` with `Timestamp`. Some names, including
+core Defender tables, can exist in both data planes with different time-column
+contracts. Confirm the table in the schema pane and preserve the form declared
+by the hunt metadata.
+
+Defender portal Advanced Hunting does not expose Auxiliary-plan tables after
+Sentinel data-lake onboarding. Query those through the data-lake exploration
+surface instead. Cross-workspace querying is supported, but custom detections
+and API operations use the primary workspace in a multi-workspace setup.
+
+Sources: [Advanced Hunting with Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender), [transition Sentinel to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender), [workspaces in the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/workspaces-defender-portal).
+
 ## Execution surfaces are different products
 
 ### Surface compatibility map
@@ -13,13 +41,13 @@
 | Sentinel Logs / Log Analytics | Usually `TimeGenerated`; Azure Monitor KQL subset | Best interactive surface for workspace tables and ASIM; no arbitrary ADX cluster/database functions |
 | Scheduled analytics rule | `TimeGenerated` should be returned | Query length 1–10,000; no `search *`, `union *`, or ADX functions; 5m–14d schedule/lookback |
 | NRT analytics rule | Workspace telemetry; one-minute cadence | Two-minute built-in delay, restricted design, up to 50 NRT rules and 30 alerts per run |
-| Defender Advanced Hunting | Usually `Timestamp`; Defender schema | Tables depend on deployed Defender services; field semantics differ from Log Analytics |
+| Defender portal Advanced Hunting | `Timestamp` for native Defender data; `TimeGenerated` for workspace data | Connected Sentinel tables and functions are available, but schemas remain data-plane-specific |
 | Defender custom detection | Advanced Hunting plus rule contract | Platform adds time scoping/deduplication; continuous NRT supports a restricted subset |
 | Basic/Auxiliary direct query | Single-table-oriented | No `join`, `find`, `search`, `externaldata`, UDF, cross-resource, or cross-service query; limited lookup/union |
 | Sentinel data-lake synchronous KQL | Long-retained lake data | No built-in/custom workspace functions, `externaldata`, `adx()`, or `ingestion_time()`; roughly 15-minute readiness |
 | Sentinel KQL job | Asynchronous historical processing | Output table ends `_KQL_CL`; preserve original event time because output `TimeGenerated` can be rewritten |
 
-Sources: [Azure Monitor log queries](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview), [scheduled rules](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview), [NRT rules](https://learn.microsoft.com/en-us/azure/sentinel/near-real-time-rules), [Basic/Auxiliary restrictions](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/basic-logs-query), [data-lake KQL](https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-queries), [KQL jobs](https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-jobs).
+Sources: [Advanced Hunting query language](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language), [Azure Monitor log queries](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview), [scheduled rules](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview), [NRT rules](https://learn.microsoft.com/en-us/azure/sentinel/near-real-time-rules), [Basic/Auxiliary restrictions](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/basic-logs-query), [data-lake KQL](https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-queries), [KQL jobs](https://learn.microsoft.com/en-us/azure/sentinel/datalake/kql-jobs).
 
 ### Discover which workspace tables are active
 
@@ -48,7 +76,13 @@ Source: [`Usage` table](https://learn.microsoft.com/en-us/azure/azure-monitor/re
 
 ### `TimeGenerated`, `Timestamp`, and `ingestion_time()`
 
-Workspace tables normally expose `TimeGenerated`; Defender Advanced Hunting tables normally expose `Timestamp`. `ingestion_time()` is a service estimate available only when ingestion-time policy applies, and it is unavailable in the Sentinel data lake.
+Workspace tables exposed in Advanced Hunting normally retain `TimeGenerated`;
+native Defender tables normally expose `Timestamp`. For a workspace table
+streamed from Defender, the actual event time can be `Timestamp` even when an
+ingestion-oriented `TimeGenerated` is also present, so inspect that table's
+schema before correlating events. `ingestion_time()` is a service estimate
+available only when ingestion-time policy applies, and it is unavailable in the
+Sentinel data lake.
 
 ```kql
 SecurityEvent
@@ -64,7 +98,26 @@ SecurityEvent
 
 Measure delay per connector/table. Do not mechanically rename `Timestamp` to `TimeGenerated`; first confirm the destination surface and data path.
 
-Sources: [`ingestion_time`](https://learn.microsoft.com/en-us/kusto/query/ingestion-time-function), [handle Sentinel ingestion delay](https://learn.microsoft.com/en-us/azure/sentinel/ingestion-delay), [Advanced Hunting schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables).
+Sources: [`ingestion_time`](https://learn.microsoft.com/en-us/kusto/query/ingestion-time-function), [handle Sentinel ingestion delay](https://learn.microsoft.com/en-us/azure/sentinel/ingestion-delay), [Advanced Hunting schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables), [Advanced Hunting with Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender).
+
+### Current Advanced Hunting schema names
+
+Repository and API queries are not automatically updated when Microsoft renames
+an Advanced Hunting table or column. Use these current names:
+
+| Retired name | Current name |
+|---|---|
+| `AADSignInEventsBeta` | `EntraIdSignInEvents` |
+| `AADSpnSignInEventsBeta` | `EntraIdSpnSignInEvents` |
+| `AIAgentsInfo` | `AgentsInfo` |
+| `AadDeviceId` | `EntraIdDeviceId` |
+| `SourceProvider` | `IdentityEnvironment` (with `SourceProviders` available where documented) |
+
+The builder rejects these retired identifiers if they appear in a hunt query.
+Queries saved in the portal may be migrated automatically; source-controlled
+queries still need an explicit update.
+
+Source: [Advanced Hunting schema naming changes](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-changes).
 
 ## Prefer normalization when portability matters
 
@@ -192,6 +245,12 @@ Common tables include:
 - `AuditLogs` — directory and application audit operations.
 - `IdentityInfo` — identity profile enrichment.
 
+In Defender portal Advanced Hunting, the unified `IdentityInfo` schema uses
+`Timestamp`, `ReportId`, and `AccountUpn`; `CriticalityLevel` is an integer.
+The Log Analytics workspace version uses `TimeGenerated` and `AccountUPN` and
+contains additional workspace-oriented fields. Because identifiers are
+case-sensitive, choose one schema contract explicitly rather than mixing them.
+
 ```kql
 union withsource=SigninSource
     (SigninLogs
@@ -206,7 +265,7 @@ union withsource=SigninSource
 
 Conditional Access, risk fields, authentication details, device details, and location fields can be dynamic or absent based on license and event type.
 
-Sources: [`SigninLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs), [`AuditLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs), [`IdentityInfo`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityinfo).
+Sources: [`SigninLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs), [`AuditLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs), [Advanced Hunting `IdentityInfo`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityinfo-table), [Log Analytics `IdentityInfo`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityinfo).
 
 ## Network, DNS, web, and appliance telemetry
 
@@ -304,7 +363,7 @@ Sources: [Work with STIX objects and indicators](https://learn.microsoft.com/en-
 
 ### UEBA and identity context
 
-Workspace sources include `BehaviorAnalytics`, `IdentityInfo`, `UserPeerAnalytics`, `SentinelBehaviorInfo`, and `SentinelBehaviorEntities`. Defender Advanced Hunting uses different `BehaviorInfo` / `BehaviorEntities` names.
+Workspace sources include `BehaviorAnalytics`, `IdentityInfo`, `UserPeerAnalytics`, `SentinelBehaviorInfo`, and `SentinelBehaviorEntities`. Defender Advanced Hunting uses different `BehaviorInfo` / `BehaviorEntities` names. The next example intentionally uses the **Log Analytics workspace** version of `IdentityInfo`, so its `TimeGenerated` and `AccountUPN` fields are correct for that contract.
 
 ```kql
 let CurrentIdentity =

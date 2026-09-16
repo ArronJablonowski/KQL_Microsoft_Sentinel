@@ -16,7 +16,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > technique_name:: Domains
 > query_name:: Recently supplied suspicious domain infrastructure
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; threat intelligence
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); threat intelligence
 > sentinel_tables:: ThreatIntelIndicators
 > asim_schemas:: None
 > data_connectors:: Microsoft Sentinel Threat Intelligence Platforms or TAXII
@@ -27,7 +27,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, PRE, threat intelligence, domain infrastructure, conditional
 
 **Detection hypothesis:** A provider-supplied active domain indicator tagged as newly registered, lookalike, typosquatted, or phishing infrastructure may represent an adversary-acquired domain.
@@ -85,7 +85,7 @@ The query first selects the newest lifecycle row for each indicator ID, then kee
 > technique_name:: Web Services
 > query_name:: First-seen low-prevalence remote services
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -96,7 +96,7 @@ The query first selects the newest lifecycle row for each indicator ID, then kee
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, web services, first seen, endpoint, contextual
 
 **Detection hypothesis:** A remote service not observed during the prior two weeks, contacted repeatedly by only a few devices or processes, can expose newly introduced operational infrastructure.
@@ -165,7 +165,7 @@ The query builds a 13-day historical domain set, removes it from the most recent
 > technique_name:: Network Devices
 > query_name:: Intelligence tagged as compromised network infrastructure
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; threat intelligence
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); threat intelligence
 > sentinel_tables:: ThreatIntelIndicators
 > asim_schemas:: None
 > data_connectors:: Microsoft Sentinel Threat Intelligence Platforms or TAXII
@@ -176,7 +176,7 @@ The query builds a 13-day historical domain set, removes it from the most recent
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, PRE, compromised infrastructure, network device, conditional
 
 **Detection hypothesis:** Active IP or domain intelligence explicitly describing compromised routers, VPN appliances, gateways, or firewalls may identify infrastructure appropriated for adversary operations.
@@ -240,7 +240,7 @@ The query selects the newest lifecycle row for each indicator ID before applying
 > technique_name:: Email Accounts
 > query_name:: First-contact public-mail sender reaches many recipients
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -251,7 +251,7 @@ The query selects the newest lifecycle row for each indicator ID before applying
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, email account, first contact, contextual, Defender XDR
 
 **Detection hypothesis:** A previously unseen sender using a public email provider to contact many employees at once may be a newly established operational account.
@@ -314,7 +314,7 @@ The query uses Defender's first-contact signal, restricts results to common publ
 > technique_name:: Cloud Accounts
 > query_name:: Successful high-risk cloud sign-ins from new sources
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID
 > sentinel_tables:: SigninLogs
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Microsoft Entra ID; Microsoft Entra ID Protection recommended
@@ -325,7 +325,7 @@ The query uses Defender's first-contact signal, restricts results to common publ
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, compromised cloud account, risky sign-in, contextual
 
 **Detection hypothesis:** A successful medium- or high-risk sign-in from an IP not used by that account during the previous two weeks can surface the victim-side use of a compromised cloud identity.
@@ -393,7 +393,7 @@ The query learns successful account/IP pairs from the historical period, removes
 > technique_name:: Malware
 > query_name:: First-seen low-prevalence executable content
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -404,7 +404,7 @@ The query learns successful account/IP pairs from the historical period, removes
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, malware development, first seen, contextual, endpoint
 
 **Detection hypothesis:** An executable or script hash not seen in the prior two weeks and created on only a few devices may be a newly introduced capability worth reverse-engineering.
@@ -475,7 +475,7 @@ The query removes hashes seen in the historical period, then summarizes recent e
 > technique_name:: Upload Malware
 > query_name:: External cloud user uploads executable or archive content
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender for Cloud Apps
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender for Cloud Apps
 > sentinel_tables:: CloudAppEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR; Microsoft Defender for Cloud Apps
@@ -486,7 +486,7 @@ The query removes hashes seen in the historical period, then summarizes recent e
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, staging, cloud upload, external user, conditional
 
 **Detection hypothesis:** An external user or anonymous-proxy session uploading executable, script, archive, or disk-image content to a connected cloud application may be staging an operational capability.
@@ -549,7 +549,7 @@ The hunt identifies upload actions, filters file-like object names to potentiall
 > technique_name:: Link Target
 > query_name:: Newly observed domains embedded in inbound mail
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailUrlInfo, EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -560,7 +560,7 @@ The hunt identifies upload actions, filters file-like object names to potentiall
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, link target, first seen, email, contextual
 
 **Detection hypothesis:** A domain absent from the prior two weeks of email telemetry and suddenly embedded across inbound messages may be a newly staged link target.
@@ -640,7 +640,7 @@ The query removes domains observed in the historical email baseline, joins recen
 > technique_name:: Code Signing Certificates
 > query_name:: First-seen signer on newly created executable content
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceFileCertificateInfo, DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -651,7 +651,7 @@ The query removes domains observed in the historical email baseline, joins recen
 > schedule:: Interactive hunt; reduce the baseline to 14d or externalize it before scheduled-rule use
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, code signing, signer novelty, endpoint, contextual
 
 **Detection hypothesis:** A signer certificate absent from the prior month and attached to newly created executable content on only a few endpoints may represent a newly operationalized signing capability.
@@ -739,7 +739,7 @@ The query removes signer hashes seen during the historical period, restricts rec
 > technique_name:: Upload Tool
 > query_name:: Novel script or package uploaded by an external cloud identity
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender for Cloud Apps
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender for Cloud Apps
 > sentinel_tables:: CloudAppEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR; Microsoft Defender for Cloud Apps
@@ -750,7 +750,7 @@ The query removes signer hashes seen during the historical period, restricts rec
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, tool staging, cloud upload, external identity, contextual
 
 **Detection hypothesis:** An external or anonymous-proxy cloud identity uploading a script, package, or administrative artifact not seen in the previous two weeks may be staging a tool for later operations.
@@ -824,7 +824,7 @@ The hunt removes application/object pairs previously uploaded, selects current u
 > technique_name:: Cloud Accounts
 > query_name:: First-seen external cloud identity with broad activity
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender for Cloud Apps
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender for Cloud Apps
 > sentinel_tables:: CloudAppEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR; Microsoft Defender for Cloud Apps
@@ -835,7 +835,7 @@ The hunt removes application/object pairs previously uploaded, selects current u
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, cloud accounts, first seen, external identity, contextual
 
 **Detection hypothesis:** An external cloud identity with no prior tenant-visible activity that immediately acts across several applications or objects may be an operational account introduced for a campaign.
@@ -910,7 +910,7 @@ The query builds a 13-day external-account baseline, removes those identities fr
 > technique_name:: Install Digital Certificate
 > query_name:: New actor imports or creates a Key Vault certificate
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Azure Key Vault resource logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Azure Key Vault resource logs
 > sentinel_tables:: AZKVAuditLogs
 > asim_schemas:: None
 > data_connectors:: Azure Key Vault diagnostic settings to resource-specific tables
@@ -921,7 +921,7 @@ The query builds a 13-day external-account baseline, removes those identities fr
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, certificate staging, Key Vault, first seen, conditional telemetry
 
 **Detection hypothesis:** A principal not previously observed managing certificates in a monitored Key Vault that imports, creates, or merges a certificate may be preparing TLS infrastructure for later operations.
@@ -1002,7 +1002,7 @@ The hunt derives a stable actor key from the documented object-ID, application-I
 > technique_name:: Email Accounts
 > query_name:: Novel mailbox sign-in followed by outbound fan-out
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID; Microsoft Defender XDR email
 > sentinel_tables:: SigninLogs, EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID and Microsoft Defender XDR
@@ -1013,7 +1013,7 @@ The hunt derives a stable actor key from the documented object-ID, application-I
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, compromised email account, novel sign-in, outbound mail, conditional telemetry
 
 **Detection hypothesis:** A mailbox account signing in successfully from a source not observed for that identity and then sending to many recipients can indicate a compromised email account being prepared or used for later targeting.
@@ -1129,7 +1129,7 @@ The query removes identity/IP pairs seen during the historical baseline, expands
 > technique_name:: Code Signing Certificates
 > query_name:: New actor retrieves an exportable code-signing certificate secret
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Azure Key Vault resource logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Azure Key Vault resource logs
 > sentinel_tables:: AZKVAuditLogs, Watchlist
 > asim_schemas:: None
 > data_connectors:: Azure Key Vault diagnostic settings to resource-specific tables; Microsoft Sentinel watchlists
@@ -1140,7 +1140,7 @@ The query removes identity/IP pairs seen during the historical baseline, expands
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, code signing certificate, Key Vault, secret retrieval, watchlist, conditional telemetry
 
 **Detection hypothesis:** A principal not previously observed retrieving a Key Vault secret that represents an exportable code-signing certificate may be stealing signing material for later operations.
@@ -1227,7 +1227,7 @@ The query joins exact vault/object pairs to a maintained code-signing inventory,
 > technique_name:: Drive-by Target
 > query_name:: Newly staged web artifacts requested from a public IIS site
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint; IIS request logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR + Microsoft Sentinel workspace data); IIS request logs
 > sentinel_tables:: DeviceFileEvents, W3CIISLog, Watchlist
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR; IIS logs collected to Log Analytics; Microsoft Sentinel watchlists
@@ -1238,7 +1238,7 @@ The query joins exact vault/object pairs to a maintained code-signing inventory,
 > schedule:: Daily over 2 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, drive-by target, IIS, staged content, file-to-request correlation, conditional telemetry
 
 **Detection hypothesis:** An unusual process writing multiple browser-executable or client-delivery artifacts into a public IIS web root shortly before external clients request them may indicate preparation of a drive-by target.

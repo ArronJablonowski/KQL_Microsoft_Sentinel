@@ -14,7 +14,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Discovery tech
 > technique_name:: Domain Account
 > query_name:: Domain account enumeration command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -25,7 +25,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Discovery tech
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1087.002, asim, process, domain-account, hunting
 
 - **Detection hypothesis:** Command-line enumeration of domain users can reveal candidate targets and privilege relationships before credential access or lateral movement.
@@ -79,7 +79,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Domain Groups
 > query_name:: Domain group and membership enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -90,7 +90,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1069.002, defender-xdr, domain-groups, hunting
 
 - **Detection hypothesis:** Command-line group and membership enumeration can identify privileged identities and administrative pathways.
@@ -143,7 +143,7 @@ DeviceProcessEvents
 > technique_name:: System Network Configuration Discovery
 > query_name:: Network configuration command execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -154,7 +154,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1016, asim, process, network-configuration, hunting
 
 - **Detection hypothesis:** Network configuration commands launched by an unusual user, parent, or workload can indicate environment reconnaissance.
@@ -210,7 +210,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Process Discovery
 > query_name:: Native process-listing utility execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -221,7 +221,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1057, defender-xdr, process-listing, hunting
 
 - **Detection hypothesis:** Process listing from unusual ancestry or on a rarely administered endpoint can reveal security tools, privileged sessions, and target applications.
@@ -273,7 +273,7 @@ DeviceProcessEvents
 > technique_name:: System Information Discovery
 > query_name:: Host and operating-system inventory command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -284,7 +284,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1082, defender-xdr, system-information, hunting
 
 - **Detection hypothesis:** Commands that collect host, OS, domain, memory, or architecture information can identify execution constraints and target value.
@@ -337,7 +337,7 @@ DeviceProcessEvents
 > technique_name:: Remote System Discovery
 > query_name:: Domain host enumeration command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -348,7 +348,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1018, asim, process, remote-systems, hunting
 
 - **Detection hypothesis:** Enumerating domain controllers, computers, or visible network systems can identify targets for lateral movement.
@@ -404,7 +404,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Network Service Discovery
 > query_name:: Horizontal or vertical connection scan
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_NetworkSession`
 > asim_schemas:: NetworkSession
 > data_connectors:: Any enabled connector with an ASIM NetworkSession parser
@@ -415,7 +415,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: 5m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1046, asim, network, port-scan, hunting
 
 - **Detection hypothesis:** One source attempting many ports or many destination hosts in a short window can indicate network service discovery.
@@ -470,7 +470,7 @@ _Im_NetworkSession(starttime=ago(Lookback))
 > technique_name:: Cloud Infrastructure Discovery
 > query_name:: Broad Azure resource-read burst
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureActivity
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Azure Activity
@@ -481,7 +481,7 @@ _Im_NetworkSession(starttime=ago(Lookback))
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1580, azureactivity, cloud-infrastructure, hunting
 
 - **Detection hypothesis:** A caller reading many Azure resources across multiple providers in a short interval may be inventorying cloud infrastructure.
@@ -539,7 +539,7 @@ AzureActivity
 > technique_name:: Container and Resource Discovery
 > query_name:: Kubernetes API resource-enumeration burst
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAudit
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings with the resource-specific AKSAudit table
@@ -550,7 +550,7 @@ AzureActivity
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1613, aks, kubernetes, api-enumeration, hunting
 
 - **Detection hypothesis:** A Kubernetes principal rapidly getting, listing, or watching several resource kinds—or listing sensitive identity and secret resources—may be inventorying the cluster after gaining access.
@@ -616,7 +616,7 @@ AKSAudit
 > technique_name:: Cloud Storage Object Discovery
 > query_name:: Azure Blob container or object enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: StorageBlobLogs
 > asim_schemas:: None
 > data_connectors:: Azure Storage diagnostic settings with the resource-specific StorageBlobLogs table
@@ -627,7 +627,7 @@ AKSAudit
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1619, azure-storage, blob, enumeration, hunting
 
 - **Detection hypothesis:** Listing containers or repeatedly listing blobs across many containers can reveal available cloud-storage objects for later collection or exfiltration.
@@ -691,7 +691,7 @@ StorageBlobLogs
 > technique_name:: Cloud Account
 > query_name:: Microsoft Graph cloud-account collection enumerated
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: MicrosoftGraphActivityLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Graph activity logs diagnostic settings
@@ -702,7 +702,7 @@ StorageBlobLogs
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1087.004, microsoft-graph, entra-id, cloud-account, hunting
 
 - **Detection hypothesis:** Successful Microsoft Graph collection requests for all users or service principals can enumerate human and workload cloud accounts available in a tenant.
@@ -757,7 +757,7 @@ MicrosoftGraphActivityLogs
 > technique_name:: Domain Trust Discovery
 > query_name:: Native domain-trust enumeration command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -768,7 +768,7 @@ MicrosoftGraphActivityLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1482, defender-xdr, active-directory, domain-trust, hunting
 
 - **Detection hypothesis:** Execution of a native or administrative utility with explicit domain-trust enumeration syntax can reveal trust paths useful for movement between domains or forests.
@@ -832,7 +832,7 @@ DeviceProcessEvents
 > technique_name:: Cloud Groups
 > query_name:: Microsoft Graph cloud-group collections enumerated
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: MicrosoftGraphActivityLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Graph activity logs diagnostic settings
@@ -843,7 +843,7 @@ DeviceProcessEvents
 > schedule:: 30m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1069.003, microsoft-graph, entra-id, cloud-groups, hunting
 
 - **Detection hypothesis:** A user or application rapidly listing cloud groups, group memberships, or group members through Microsoft Graph may be mapping authorization relationships after obtaining tenant access.
@@ -913,7 +913,7 @@ MicrosoftGraphActivityLogs
 > technique_name:: Security Software Discovery
 > query_name:: Native security-product status queried
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -924,7 +924,7 @@ MicrosoftGraphActivityLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1518.001, defender-xdr, security-software, defender, securitycenter2, hunting
 
 - **Detection hypothesis:** Explicit Defender status cmdlets or SecurityCenter2 product inventory queries can reveal endpoint security products and their operational state.
@@ -993,7 +993,7 @@ DeviceProcessEvents
 > technique_name:: Network Share Discovery
 > query_name:: Native network-share enumeration command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1004,7 +1004,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1135, defender-xdr, smb, nfs, network-share, hunting
 
 - **Detection hypothesis:** Explicit native commands that list SMB or NFS shares can reveal shared storage and administrative paths available for collection or lateral movement.
@@ -1077,7 +1077,7 @@ DeviceProcessEvents
 > technique_name:: Password Policy Discovery
 > query_name:: Password-policy query executed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1088,7 +1088,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1201, defender-xdr, password-policy, active-directory, hunting
 
 - **Detection hypothesis:** Native account-policy commands, Active Directory cmdlets, or LDAP attribute queries can reveal password length, age, history, lockout, and fine-grained policy constraints.
@@ -1159,7 +1159,7 @@ DeviceProcessEvents
 > technique_name:: System Service Discovery
 > query_name:: Explicit service-inventory command executed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1170,7 +1170,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1007, defender-xdr, services, systemd, launchd, hunting
 
 - **Detection hypothesis:** An actor can use native service-control utilities or management cmdlets to inventory installed services and their state before choosing a target for execution, persistence, or impairment.
@@ -1250,7 +1250,7 @@ DeviceProcessEvents
 > technique_name:: Internet Connection Discovery
 > query_name:: External-address discovery command executed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1261,7 +1261,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1016.001, defender-xdr, public-ip, internet-connection, hunting
 
 - **Detection hypothesis:** A process querying a public address-reflection endpoint or OpenDNS's special `myip` record may be determining whether the host can reach the Internet and which public address represents it.
@@ -1351,7 +1351,7 @@ DeviceProcessEvents
 > technique_name:: Backup Software Discovery
 > query_name:: Backup-provider or recovery inventory command executed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1362,7 +1362,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1518.002, defender-xdr, backup, vss, wbadmin, hunting
 
 - **Detection hypothesis:** An actor can enumerate backup versions, status, policies, Volume Shadow Copy providers, writers, or snapshots before attempting recovery inhibition or destructive impact.
@@ -1437,7 +1437,7 @@ DeviceProcessEvents
 > technique_name:: Log Enumeration
 > query_name:: Explicit event-log or log-directory enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1448,7 +1448,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, discovery, T1654, defender-xdr, event-logs, journalctl, hunting
 
 - **Detection hypothesis:** An actor can list available Windows channels, journal metadata, or files under the system log directory to identify evidence sources before collection or deletion.

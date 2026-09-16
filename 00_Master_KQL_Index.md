@@ -18,7 +18,7 @@
 | Active Enterprise objects | 15 tactics, 222 techniques, 475 sub-techniques |
 | Local KQL coverage | 291 hunt sections across 288 distinct active techniques and sub-techniques; at least 15 hunts per tactic |
 | ATT&CK data source | Official STIX 2.1 release bundle, checksum verified |
-| KQL / Microsoft Sentinel research cutoff | 2026-08-06 |
+| KQL / Microsoft Defender portal compatibility review | 2026-09-16 |
 | Query status | Hunting starter; syntax reviewed; tenant validation required |
 | Default mapping philosophy | Behavior first, most-specific technique, explicit telemetry assumptions |
 
@@ -70,7 +70,8 @@ Use four distinct statements when reporting coverage: **telemetry visible**, **h
 - [ ] The behavioral hypothesis is written before the KQL.
 - [ ] The mapping uses the most specific ATT&CK v19.2 technique supported by evidence.
 - [ ] Required connector, table or ASIM parser, fields, platform, retention tier, and license are present.
-- [ ] The query is assigned to the correct surface: Logs, scheduled rule, NRT, Defender custom detection, Basic/Auxiliary, or data lake/KQL job.
+- [ ] The query is assigned to the correct Defender portal data plane: native Defender XDR, connected Sentinel workspace, or an explicit mixed query.
+- [ ] If promoted from a hunt, the target contract is chosen: custom detection, scheduled rule, NRT, Basic/Auxiliary, or data lake/KQL job.
 - [ ] `TimeGenerated` or `Timestamp` is correct for that surface and filtered early.
 - [ ] Joins have an explicit kind when default `innerunique` deduplication would change meaning.
 - [ ] Dynamic fields are cast after parsing and row expansion is bounded.

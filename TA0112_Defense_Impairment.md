@@ -4,7 +4,7 @@
 
 ATT&CK v19 introduced **TA0112 Defense Impairment** and moved or replaced behaviors formerly grouped under Defense Evasion. This v19.2 page uses the current taxonomy, including `T1685` for disabling or modifying tools, `T1686` for firewall impairment, `T1688` for safe-mode boot, and `T1690` for preventing command-history logging. Use MITRE's [Defense Evasion split crosswalk](https://attack.mitre.org/docs/subtechniques/de-split-crosswalk.json) instead of carrying old `DefenseEvasion` labels or retired `T1562` mappings forward.
 
-Every example is a **Hunting starter** with status **Syntax reviewed; tenant validation required**. None is production-ready. Validate audit policy, connector coverage, cloud operation names, endpoint action visibility, administrative baselines, and recovery logging before operational use. Workspace `Device*` examples use the Microsoft Sentinel `TimeGenerated` schema; equivalent Microsoft Defender XDR Advanced Hunting queries use the parallel `Timestamp` schema.
+Every example is a **Hunting starter** with status **Syntax reviewed; tenant validation required**. None is production-ready. Validate audit policy, connector coverage, cloud operation names, endpoint action visibility, administrative baselines, and recovery logging before operational use. Workspace `Device*` examples use the Microsoft Sentinel `TimeGenerated` schema; equivalent Microsoft Defender portal Advanced Hunting (Defender XDR data) queries use the parallel `Timestamp` schema.
 
 ### [[T1685.001]] - Disable or Modify Windows Event Log — Commands that stop or suppress Windows logging
 
@@ -16,7 +16,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > technique_name:: Disable or Modify Windows Event Log
 > query_name:: Commands that stop or suppress Windows logging
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -27,7 +27,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Windows Event Log, logging
 
 **Detection hypothesis:** Commands that disable event channels, stop the Event Log service, or turn off audit policy can impair Windows telemetry before or during adversary activity.
@@ -84,7 +84,7 @@ The query restricts process events to Windows logging and service-management too
 > technique_name:: Clear Windows Event Logs
 > query_name:: Security audit log was cleared
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows Security logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows Security logs
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -95,7 +95,7 @@ The query restricts process events to Windows logging and service-management too
 > schedule:: Every 15 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, clear event log, Windows event 1102
 
 **Detection hypothesis:** Windows Security event 1102 indicates that the audit log was cleared and should be reviewed unless tied to a documented administrative action.
@@ -142,7 +142,7 @@ The query filters Windows Security telemetry to the authoritative audit-log-clea
 > technique_name:: Disable or Modify Cloud Log
 > query_name:: Azure diagnostic or activity-log configuration changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Azure control plane
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Azure control plane
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -153,7 +153,7 @@ The query filters Windows Security telemetry to the authoritative audit-log-clea
 > schedule:: Every 15 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Azure logging, diagnostic settings
 
 **Detection hypothesis:** Successful writes or deletes to Azure diagnostic settings or Activity Log profiles can stop, redirect, or reduce cloud telemetry.
@@ -208,7 +208,7 @@ The query selects recent logging-related control-plane operations, restricts the
 > technique_name:: Disable or Modify Linux Audit System Log
 > query_name:: Audit daemon or rule suppression commands
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Linux syslog
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Linux syslog
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via AMA
@@ -219,7 +219,7 @@ The query selects recent logging-related control-plane operations, restricts the
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Linux auditd, conditional telemetry
 
 **Detection hypothesis:** Logged commands or service messages that disable auditing, delete audit rules, or stop `auditd` may indicate intentional telemetry impairment.
@@ -277,7 +277,7 @@ The query searches recent Linux syslog messages for explicit audit disable, rule
 > technique_name:: Windows Host Firewall
 > query_name:: Commands that disable Windows Firewall profiles
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -288,7 +288,7 @@ The query searches recent Linux syslog messages for explicit audit disable, rule
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Windows Firewall, host firewall
 
 **Detection hypothesis:** Commands disabling firewall profiles or stopping the Windows Firewall service can remove local traffic controls and weaken defenses.
@@ -346,7 +346,7 @@ The query selects firewall-capable Windows tools and requires explicit profile-o
 > technique_name:: Cloud Firewall
 > query_name:: Azure network security or firewall policy changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Azure control plane
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Azure control plane
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -357,7 +357,7 @@ The query selects firewall-capable Windows tools and requires explicit profile-o
 > schedule:: Every 15 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, cloud firewall, NSG, Azure Firewall
 
 **Detection hypothesis:** Successful writes or deletes affecting NSG security rules, Azure Firewalls, or firewall policies may weaken a cloud boundary.
@@ -412,7 +412,7 @@ The query selects successful network-security control-plane writes and deletes a
 > technique_name:: Conditional Access Policies
 > query_name:: Conditional Access policy changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID
 > sentinel_tables:: AuditLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID
@@ -423,7 +423,7 @@ The query selects successful network-security control-plane writes and deletes a
 > schedule:: Every 15 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Conditional Access, authentication policy
 
 **Detection hypothesis:** Creating, updating, or deleting a Conditional Access policy can weaken authentication enforcement, exclude targets, or create bypass conditions.
@@ -476,7 +476,7 @@ The query searches both audit operation-name fields for Conditional Access and r
 > technique_name:: Group Policy Modification
 > query_name:: Group Policy object or attribute changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows Security logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows Security logs
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -487,7 +487,7 @@ The query searches both audit operation-name fields for Conditional Access and r
 > schedule:: Every 15 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Group Policy, Active Directory
 
 **Detection hypothesis:** Directory-service changes to Group Policy containers can deploy settings that weaken security controls or alter authentication across many systems.
@@ -545,7 +545,7 @@ The query selects directory change events, extracts the object and attribute val
 > technique_name:: Safe Mode Boot
 > query_name:: Boot configuration changed to Safe Mode
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -556,7 +556,7 @@ The query selects directory change events, extracts the object and attribute val
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, Safe Mode, boot configuration
 
 **Detection hypothesis:** Setting the Windows boot configuration to `safeboot` may prepare a restart into an environment where security tools and services do not load.
@@ -608,7 +608,7 @@ The query selects direct or shell-hosted `bcdedit` execution and requires explic
 > technique_name:: Prevent Command History Logging
 > query_name:: Shell history disabled or redirected
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Linux and macOS command logging
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Linux and macOS command logging
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via AMA with command-audit source
@@ -619,7 +619,7 @@ The query selects direct or shell-hosted `bcdedit` execution and requires explic
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Defense Impairment, command history, conditional telemetry
 
 **Detection hypothesis:** Commands that unset the history file, redirect it to `/dev/null`, disable shell history, or suppress command recording may intentionally prevent later review.
@@ -677,7 +677,7 @@ The query searches forwarded command or service messages for explicit environmen
 > technique_name:: Windows Permissions
 > query_name:: Windows object permissions changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: WindowsEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent data collection rule
@@ -688,7 +688,7 @@ The query searches forwarded command or service messages for explicit environmen
 > schedule:: 30m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1222.001, windows-event, permissions, acl, hunting
 
 - **Detection hypothesis:** An unexpected discretionary access-control change on a file, directory, registry key, or token can deny defenders access or weaken protection around security controls and evidence.
@@ -754,7 +754,7 @@ WindowsEvent
 > technique_name:: Install Root Certificate
 > query_name:: Root certificate trust-store key created or modified
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -765,7 +765,7 @@ WindowsEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1553.004, defender-xdr, root-certificate, trust-store, hunting
 
 - **Detection hypothesis:** Creation or modification beneath a Windows Root certificate-store registry path can establish a new trust anchor for malicious code or interception certificates.
@@ -819,7 +819,7 @@ DeviceRegistryEvents
 > technique_name:: Delete Cloud Instance
 > query_name:: Successful Azure compute instance deletion
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -830,7 +830,7 @@ DeviceRegistryEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1578.003, azure-activity, virtual-machine, deletion, hunting
 
 - **Detection hypothesis:** An unexpected successful deletion of an Azure virtual machine or virtual-machine-scale-set instance can remove defensive infrastructure, evidence, or protected workloads.
@@ -887,7 +887,7 @@ AzureActivity
 > technique_name:: Clear Linux or Mac System Logs
 > query_name:: Linux or macOS system log files deleted
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceFileEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -898,7 +898,7 @@ AzureActivity
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1685.006, defender-xdr, linux, macos, log-deletion, hunting
 
 - **Detection hypothesis:** Deletion of files beneath Linux system-log or macOS legacy/unified-log locations by an unexpected process can impair investigation and monitoring.
@@ -954,7 +954,7 @@ DeviceFileEvents
 > technique_name:: Hybrid Identity
 > query_name:: Federated domain authentication settings changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -965,7 +965,7 @@ DeviceFileEvents
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, persistence, T1556.007, entra-id, federation, hybrid-identity, hunting
 
 - **Detection hypothesis:** A successful change to domain federation or authentication settings can redirect or weaken trust in a hybrid identity environment.
@@ -1031,7 +1031,7 @@ AuditLogs
 > technique_name:: Password Filter DLL
 > query_name:: LSA notification package change followed by an LSASS DLL load
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables DeviceRegistryEvents, DeviceImageLoadEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1042,7 +1042,7 @@ AuditLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, persistence, credential-access, T1556.002, defender-xdr, lsass, password-filter, hunting
 
 - **Detection hypothesis:** Adding an LSA Notification Packages value and subsequently loading the named DLL into LSASS can install a password filter capable of observing password changes.
@@ -1120,7 +1120,7 @@ NotificationPackageChanges
 > technique_name:: Modify Cloud Resource Hierarchy
 > query_name:: Azure resource or subscription hierarchy changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureActivity
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Azure Activity
@@ -1131,7 +1131,7 @@ NotificationPackageChanges
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1666, azure-activity, management-group, resource-move, hunting
 
 - **Detection hypothesis:** Moving resources or attaching/removing subscriptions in the management-group hierarchy can change inherited policy, logging, access, and defensive control scope.
@@ -1192,7 +1192,7 @@ AzureActivity
 > technique_name:: Mark-of-the-Web Bypass
 > query_name:: Zone.Identifier stream removed from a file
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables DeviceFileEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1203,7 +1203,7 @@ AzureActivity
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1553.005, defender-xdr, motw, zone-identifier, hunting
 
 - **Detection hypothesis:** Deleting a file's Zone.Identifier alternate data stream, or invoking an exact utility form that removes it, can prevent Windows reputation and attachment controls from treating the file as internet-originated.
@@ -1288,7 +1288,7 @@ union StreamDeletionEvidence, ExplicitRemovalCommands
 > technique_name:: Linux and Mac Permissions
 > query_name:: Chmod grants world-write or set-ID permissions
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1299,7 +1299,7 @@ union StreamDeletionEvidence, ExplicitRemovalCommands
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1222.002, defender-xdr, chmod, permissions, setuid, hunting
 
 - **Detection hypothesis:** Chmod commands that make an object world-writable or add set-user-ID/set-group-ID bits can weaken filesystem controls or make a staged executable run with another identity.
@@ -1361,7 +1361,7 @@ DeviceProcessEvents
 > technique_name:: Code Signing Policy Modification
 > query_name:: Commands disable code-signing enforcement
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1372,7 +1372,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1553.006, defender-xdr, code-integrity, gatekeeper, bcdedit, hunting
 
 - **Detection hypothesis:** Commands that enable Windows test signing, disable Windows integrity checks, or globally disable macOS assessment can allow unsigned or untrusted code to run.
@@ -1438,7 +1438,7 @@ DeviceProcessEvents
 > technique_name:: Network Device Firewall
 > query_name:: Network-device CLI removes or disables firewall policy
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; network-device command audit
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); network-device command audit
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via Azure Monitor Agent
@@ -1449,7 +1449,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1686.002, sentinel, syslog, network-device, firewall, hunting
 
 - **Detection hypothesis:** A command-accounting event containing a vendor CLI form that removes an access list, deletes a security policy, or disables a firewall can indicate deliberate impairment of a network enforcement device.
@@ -1510,7 +1510,7 @@ Syslog
 > technique_name:: Revert Cloud Instance
 > query_name:: Successful Azure VM recovery-point restore
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; Azure control plane
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Azure control plane
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -1521,7 +1521,7 @@ Syslog
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, defense-impairment, T1578.004, sentinel, azure-activity, virtual-machine, restore, hunting
 
 - **Detection hypothesis:** A successful Azure Recovery Services operation that restores a protected item's recovery point can return a virtual machine or its disks to an earlier state and remove evidence or defensive changes.

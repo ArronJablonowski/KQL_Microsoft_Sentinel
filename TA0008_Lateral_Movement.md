@@ -16,7 +16,7 @@
 > technique_name:: Remote Desktop Protocol
 > query_name:: One source reaching several hosts by RDP
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -27,7 +27,7 @@
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, RDP
 
 * Detection hypothesis: A source address opening successful Remote Desktop sessions on several endpoints within a short interval can indicate lateral movement, especially when the source is not a jump host or management service.
@@ -83,7 +83,7 @@ The query filters successful RemoteInteractive logons before aggregation, then i
 > technique_name:: SMB/Windows Admin Shares
 > query_name:: SMB connection fan-out from one process
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -94,7 +94,7 @@ The query filters successful RemoteInteractive logons before aggregation, then i
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, SMB
 
 * Detection hypothesis: A process establishing successful SMB sessions to many remote systems in a short window may be enumerating or using Windows administrative shares for lateral movement.
@@ -150,7 +150,7 @@ The hunt isolates successful outbound connections to SMB and groups them by orig
 > technique_name:: Windows Remote Management
 > query_name:: WinRM provider or remote command activity
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -161,7 +161,7 @@ The hunt isolates successful outbound connections to SMB and groups them by orig
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, WinRM
 
 * Detection hypothesis: Creation of a WinRM provider host, `winrs`, or a PowerShell remoting command outside expected administration can reveal remote execution between systems.
@@ -209,7 +209,7 @@ The query selects native WinRM executables and explicit PowerShell remoting verb
 > technique_name:: SSH
 > query_name:: Successful SSH access from one source to several hosts
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Syslog
 > asim_schemas:: None
 > data_connectors:: Syslog via AMA
@@ -220,7 +220,7 @@ The query selects native WinRM executables and explicit PowerShell remoting verb
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, SSH
 
 * Detection hypothesis: One address successfully authenticating to several SSH servers over a short interval can indicate automated lateral movement or credential reuse.
@@ -280,7 +280,7 @@ The hunt extracts the authenticated account and source address from successful `
 > technique_name:: Pass the Hash
 > query_name:: NTLM network-logon fan-out
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -291,7 +291,7 @@ The hunt extracts the authenticated account and source address from successful `
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, NTLM
 
 * Detection hypothesis: A single account using NTLM network logons from one address across several destination hosts can be consistent with hash reuse.
@@ -348,7 +348,7 @@ The query narrows successful network logons to NTLM, then surfaces an account-an
 > technique_name:: Lateral Tool Transfer
 > query_name:: Executable or script access through an admin share
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -359,7 +359,7 @@ The query narrows successful network logons to NTLM, then surfaces an account-an
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Admin_Share
 
 * Detection hypothesis: Write access requested for executable, script, or archive content through `ADMIN$` or drive administrative shares may represent tooling copied to a remote host before execution.
@@ -417,7 +417,7 @@ The hunt limits detailed-share events to administrative shares, file types commo
 > technique_name:: Software Deployment Tools
 > query_name:: Deployment agent spawning an interactive shell
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -428,7 +428,7 @@ The hunt limits detailed-share events to administrative shares, file types commo
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Deployment_Tools
 
 * Detection hypothesis: An enterprise deployment or management agent launching a shell or script interpreter outside a known package may indicate abuse of centrally trusted software to move laterally.
@@ -475,7 +475,7 @@ The query identifies high-trust deployment-agent parents and preserves only shel
 > technique_name:: RDP Hijacking
 > query_name:: Terminal Services session reassignment with tscon
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -486,7 +486,7 @@ The query identifies high-trust deployment-agent parents and preserves only shel
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, RDP_Hijacking
 
 * Detection hypothesis: `tscon.exe` used with a session identifier or destination switch can attach an operator to another Terminal Services session and bypass a new interactive authentication prompt.
@@ -533,7 +533,7 @@ The hunt restricts `tscon` executions to command lines that identify a session o
 > technique_name:: Distributed Component Object Model
 > query_name:: Inbound RPC followed by a DCOM service-host shell child
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -544,7 +544,7 @@ The hunt restricts `tscon` executions to command lines that identify a session o
 > schedule:: Interactive hunt only; bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, DCOM, RPC
 
 * Detection hypothesis: An internal RPC connection to the endpoint mapper immediately followed by a shell or script host launched from the DCOM service-host context can indicate remote DCOM activation for lateral execution.
@@ -612,7 +612,7 @@ The first branch records internal inbound RPC endpoint-mapper activity. The seco
 > technique_name:: Exploitation of Remote Services
 > query_name:: Unexpected application-service shell after an internal inbound connection
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -623,7 +623,7 @@ The first branch records internal inbound RPC endpoint-mapper activity. The seco
 > schedule:: Interactive hunt only; bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Remote_Service, Exploitation
 
 * Detection hypothesis: A network-facing application or database service unexpectedly spawning a suspicious command shell or script interpreter shortly after an internal connection can represent successful exploitation used to move to the server.
@@ -690,7 +690,7 @@ The query limits inbound events to application and database ports, excludes nati
 > technique_name:: Internal Spearphishing
 > query_name:: Low-baseline internal sender delivers a content-bearing recipient burst
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -701,7 +701,7 @@ The query limits inbound events to application and database ports, excludes nati
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Internal_Spearphishing, Email
 
 * Detection hypothesis: A normally low-volume internal mailbox suddenly delivering the same URL- or attachment-bearing message to many coworkers may be a compromised account attempting to expand access through trusted internal mail.
@@ -767,7 +767,7 @@ A thirteen-day baseline measures each internal sender's historical reach. Curren
 > technique_name:: Pass the Ticket
 > query_name:: Kerberos service-ticket activity without a recent TGT request
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via AMA
@@ -778,7 +778,7 @@ A thirteen-day baseline measures each internal sender's historical reach. Curren
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Kerberos, Pass_the_Ticket
 
 * Detection hypothesis: A user requesting Kerberos service tickets from an address that has no corresponding TGT request during the normal ticket lifetime can indicate use of an injected or forged ticket.
@@ -872,7 +872,7 @@ The baseline records only successful TGT requests for a normalized account and s
 > technique_name:: Application Access Token
 > query_name:: One application token identifier used from multiple client contexts
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; interactive investigation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); interactive investigation
 > sentinel_tables:: AADNonInteractiveUserSignInLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID non-interactive user sign-in logs
@@ -883,7 +883,7 @@ The baseline records only successful TGT requests for a normalized account and s
 > schedule:: Interactive hunt only; establish token-identifier population and proxy behavior before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Application_Access_Token, OAuth
 
 * Detection hypothesis: The same Entra application token identifier redeemed from multiple public client addresses and user agents within a short window can indicate reuse of a stolen application access token.
@@ -949,7 +949,7 @@ The query retains successful non-interactive redemptions with a token identifier
 > technique_name:: Web Session Cookie
 > query_name:: Browser session identifier reused across client contexts
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; interactive investigation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); interactive investigation
 > sentinel_tables:: SigninLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID interactive user sign-in logs
@@ -960,7 +960,7 @@ The query retains successful non-interactive redemptions with a token identifier
 > schedule:: Interactive hunt only; validate session semantics, proxy egress, and device-detail coverage before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Web_Session_Cookie, Browser
 
 * Detection hypothesis: A successful browser session identifier appearing from multiple addresses and materially different browser or device fingerprints in one hour can indicate reuse of a stolen web session cookie.
@@ -1032,7 +1032,7 @@ The hunt extracts documented browser and device properties, groups successful br
 > technique_name:: Direct Cloud VM Connections
 > query_name:: Public inbound remote service accepted by a cloud VM
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents, DeviceInfo
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint or Defender for Servers on cloud virtual machines
@@ -1043,7 +1043,7 @@ The hunt extracts documented browser and device properties, groups successful br
 > schedule:: Interactive hunt only; validate inbound action types and cloud inventory before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Cloud_VM, SSH, RDP
 
 * Detection hypothesis: A cloud-identified VM accepting SSH or RDP directly from a public address through the corresponding service process may represent an adversary bypassing normal bastion, VPN, or management paths.
@@ -1120,7 +1120,7 @@ The query resolves the latest Defender inventory for devices carrying an Azure, 
 > technique_name:: Taint Shared Content
 > query_name:: Executable staged on a designated shared-content server then run elsewhere
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables DeviceInfo, DeviceFileEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1131,7 +1131,7 @@ The query resolves the latest Defender inventory for devices carrying an Azure, 
 > schedule:: Interactive hunt only; use a deployment-aware time window and final event-time filter before scheduled-rule conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, Taint_Shared_Content, Shared_Content, Hash_Correlation
 
 * Detection hypothesis: An executable created, modified, or renamed on a server deliberately tagged as hosting shared content and then executed with the same hash on a second device may represent content tainting used to obtain lateral execution.
@@ -1218,7 +1218,7 @@ The query resolves current inventory for explicitly tagged shared-content server
 > technique_name:: VNC
 > query_name:: Successful internal VNC client connection
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1229,7 +1229,7 @@ The query resolves current inventory for explicitly tagged shared-content server
 > schedule:: Interactive hunt only; convert only after approved remote-support inventory and site-specific address handling are validated
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Lateral_Movement, VNC, Remote_Services, Internal_Connection
 
 * Detection hypothesis: A recognized VNC viewer successfully connecting to a private endpoint on a VNC display or web-client port may represent remote-service lateral movement.

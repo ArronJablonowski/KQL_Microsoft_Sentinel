@@ -16,7 +16,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > technique_name:: Scanning IP Blocks
 > query_name:: External source fans out across protected addresses
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; network perimeter
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); network perimeter
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Network Session (source-normalized CEF alternative)
 > data_connectors:: CEF via AMA from firewall, WAF, IDS, or IPS
@@ -27,7 +27,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, perimeter, scanning, conditional telemetry
 
 **Detection hypothesis:** One public source contacting many protected destination addresses and ports in a short interval may be enumerating an address block.
@@ -84,7 +84,7 @@ The query filters to recent public-source traffic, groups one-hour activity by s
 > technique_name:: Vulnerability Scanning
 > query_name:: High-rate URI and method enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; web perimeter
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); web perimeter
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Web Session when available
 > data_connectors:: CEF via AMA from WAF, reverse proxy, IDS, or secure web gateway
@@ -95,7 +95,7 @@ The query filters to recent public-source traffic, groups one-hour activity by s
 > schedule:: Every 30 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, vulnerability scanning, WAF, conditional telemetry
 
 **Detection hypothesis:** Automated vulnerability scanners commonly request many distinct paths and methods against one public application within a compact window.
@@ -151,7 +151,7 @@ The hunt reduces one day of web security events into 15-minute source/target win
 > technique_name:: Wordlist Scanning
 > query_name:: Sensitive path dictionary probes
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; web perimeter
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); web perimeter
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Web Session when available
 > data_connectors:: CEF via AMA from WAF, reverse proxy, IDS, or secure web gateway
@@ -162,7 +162,7 @@ The hunt reduces one day of web security events into 15-minute source/target win
 > schedule:: Every 30 minutes over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, wordlist, content discovery, WAF, conditional telemetry
 
 **Detection hypothesis:** Repeated requests for unrelated administrative, backup, repository, and configuration paths indicate a dictionary-driven content discovery tool.
@@ -226,7 +226,7 @@ The query selects a small set of high-signal discovery paths, then requires seve
 > technique_name:: DNS
 > query_name:: Zone-transfer and broad-record reconnaissance
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM DNS normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM DNS normalization
 > sentinel_tables:: Source-dependent through _Im_Dns
 > asim_schemas:: DNS Activity
 > data_connectors:: DNS source supported by an ASIM DNS parser
@@ -237,7 +237,7 @@ The query selects a small set of high-signal discovery paths, then requires seve
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, ASIM, DNS, zone transfer, conditional telemetry
 
 **Detection hypothesis:** External requests for AXFR, IXFR, or unusually broad ANY records can expose victim DNS structure and warrant review.
@@ -291,7 +291,7 @@ The source-agnostic ASIM parser constrains ingestion to one day. The hunt groups
 > technique_name:: Search Victim-Owned Websites
 > query_name:: Site-map and index enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; public web applications
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); public web applications
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Web Session when available
 > data_connectors:: CEF via AMA from WAF, reverse proxy, or secure web gateway
@@ -302,7 +302,7 @@ The source-agnostic ASIM parser constrains ingestion to one day. The hunt groups
 > schedule:: Daily over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, website reconnaissance, contextual, conditional telemetry
 
 **Detection hypothesis:** A source repeatedly collecting site maps, robots directives, feeds, search endpoints, and directory indexes may be systematically learning a victim-owned site.
@@ -363,7 +363,7 @@ The hunt looks for multiple structural resources rather than one `robots.txt` re
 > technique_name:: Email Addresses
 > query_name:: Broad account-name validation failures
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID
 > sentinel_tables:: SigninLogs
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Microsoft Entra ID
@@ -374,7 +374,7 @@ The hunt looks for multiple structural resources rather than one `robots.txt` re
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, identity, account enumeration, contextual
 
 **Detection hypothesis:** One public source generating failures for many user principal names may be validating previously gathered email addresses or enumerating account existence.
@@ -429,7 +429,7 @@ The query reduces failed sign-ins into 30-minute source-IP windows and requires 
 > technique_name:: Spearphishing Link
 > query_name:: Information-requesting messages with embedded links
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailEvents, EmailUrlInfo
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -440,7 +440,7 @@ The query reduces failed sign-ins into 30-minute source-IP windows and requires 
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing for information, link, Defender XDR
 
 **Detection hypothesis:** Inbound messages that ask recipients to verify identity, complete a survey, or review benefits through an embedded link may be soliciting information rather than delivering malware.
@@ -508,7 +508,7 @@ The query first narrows inbound messages by information-seeking subject language
 > technique_name:: Spearphishing Attachment
 > query_name:: Information-requesting messages with risky attachments
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailEvents, EmailAttachmentInfo
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -519,7 +519,7 @@ The query first narrows inbound messages by information-seeking subject language
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing for information, attachment, Defender XDR
 
 **Detection hypothesis:** An inbound message asking for completed forms, identity details, invoices, or account information and carrying an archive, script, document, or disk image may be an information-gathering spearphish.
@@ -589,7 +589,7 @@ The hunt narrows inbound mail by information-request language, selects attachmen
 > technique_name:: Spearphishing Voice
 > query_name:: Burst of user-reported Teams calls
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Teams audit
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Teams audit
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365; Office 365 Teams
@@ -600,7 +600,7 @@ The hunt narrows inbound mail by information-request language, selects attachmen
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing for information, voice, Teams, conditional telemetry
 
 **Detection hypothesis:** A short burst of structured Teams call reports, especially from several tenant users, can indicate a voice campaign attempting to gather victim information.
@@ -671,7 +671,7 @@ The query extracts the two documented user-concern fields from the connector's d
 > technique_name:: Spearphishing Service
 > query_name:: Accepted chat whose thread appears in a later user report
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Teams audit
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Teams audit
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365; Office 365 Teams
@@ -682,7 +682,7 @@ The query extracts the two documented user-concern fields from the connector's d
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing for information, service, Teams, conditional telemetry
 
 **Detection hypothesis:** A tenant user accepting a new Teams chat and later reporting a message or user in that same thread can expose a social-engineering conversation delivered through a third-party communication service.
@@ -772,7 +772,7 @@ The hunt builds accepted Teams conversations, extracts the two documented concer
 > technique_name:: Domain Properties
 > query_name:: External broad-record queries against owned zones
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM DNS normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM DNS normalization
 > sentinel_tables:: Source-dependent through _Im_Dns; Microsoft Sentinel watchlist ProtectedDNSZones
 > asim_schemas:: DNS Activity
 > data_connectors:: Authoritative DNS or perimeter source supported by an ASIM DNS parser; Microsoft Sentinel watchlist
@@ -783,7 +783,7 @@ The hunt builds accepted Teams conversations, extracts the two documented concer
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, ASIM, DNS, domain properties, conditional telemetry
 
 **Detection hypothesis:** One public source requesting several administrative or descriptive DNS record types across a victim-owned zone can indicate enumeration of domain properties before targeting.
@@ -850,7 +850,7 @@ The source-agnostic DNS parser selects public-source requests for owned zone ape
 > technique_name:: Software
 > query_name:: Version and product metadata endpoint enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM Web Session normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM Web Session normalization
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: WAF, reverse proxy, web server, or secure web gateway supported by an ASIM Web Session parser
@@ -861,7 +861,7 @@ The source-agnostic DNS parser selects public-source requests for owned zone ape
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, ASIM, software discovery, web metadata, conditional telemetry
 
 **Detection hypothesis:** A public client probing several classes of version, manifest, and diagnostic metadata endpoints against an exposed application may be determining hosted software and versions.
@@ -934,7 +934,7 @@ The query classifies transparent metadata paths into version, manifest, diagnost
 > technique_name:: Employee Names
 > query_name:: Public employee-profile enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM Web Session normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM Web Session normalization
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: WAF, reverse proxy, or web server supported by an ASIM Web Session parser
@@ -945,7 +945,7 @@ The query classifies transparent metadata paths into version, manifest, diagnost
 > schedule:: Daily over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, employee names, public profiles, ASIM, conditional telemetry
 
 **Detection hypothesis:** A public source requesting many distinct employee-profile pages from an organization-owned directory in a short period may be collecting employee names for targeting.
@@ -1015,7 +1015,7 @@ The query extracts only individual profile slugs beneath explicit employee-direc
 > technique_name:: Client Configurations
 > query_name:: Public client-configuration endpoint collection
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM Web Session normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM Web Session normalization
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: WAF, reverse proxy, or web server supported by an ASIM Web Session parser
@@ -1026,7 +1026,7 @@ The query extracts only individual profile slugs beneath explicit employee-direc
 > schedule:: Daily over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, client configuration, PAC, Autodiscover, MDM, VPN, conditional telemetry
 
 **Detection hypothesis:** A public source retrieving several classes of proxy, mail, mobile-device, enrollment, or VPN configuration resources may be learning how victim clients are configured.
@@ -1101,7 +1101,7 @@ The query assigns transparent endpoint patterns to five configuration classes an
 > technique_name:: Network Security Appliances
 > query_name:: Appliance-specific endpoint enumeration
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; ASIM Web Session normalization
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); ASIM Web Session normalization
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: WAF, reverse proxy, secure web gateway, or appliance telemetry supported by an ASIM Web Session parser
@@ -1112,7 +1112,7 @@ The query assigns transparent endpoint patterns to five configuration classes an
 > schedule:: Daily over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, VPN, firewall, security appliance, ASIM, conditional telemetry
 
 **Detection hypothesis:** A public source probing multiple vendor-specific login, status, asset, or API paths on an exposed VPN or security gateway may be identifying the organization's network security appliances.

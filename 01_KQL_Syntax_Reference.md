@@ -350,14 +350,14 @@ The default is `kind=innerunique`: Kusto deduplicates the left side by join key 
 ```kql
 let PrivilegedUsers =
     IdentityInfo
-    | summarize arg_max(TimeGenerated, *) by AccountUPN
-    | where CriticalityLevel in~ ("High", "Critical")
-    | project AccountUPN;
+    | summarize arg_max(Timestamp, *) by AccountUpn
+    | where isnotnull(CriticalityLevel)
+    | project AccountUpn;
 SigninLogs
 | where TimeGenerated >= ago(1d)
 | where ResultType == 0
 | join kind=inner (PrivilegedUsers)
-    on $left.UserPrincipalName == $right.AccountUPN
+    on $left.UserPrincipalName == $right.AccountUpn
 | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, Location
 ```
 
@@ -411,9 +411,9 @@ Use `in` for one-column membership instead of a left-semi join.
 ```kql
 let DisabledAccounts =
     IdentityInfo
-    | summarize arg_max(TimeGenerated, *) by AccountUPN
+    | summarize arg_max(Timestamp, *) by AccountUpn
     | where IsAccountEnabled == false
-    | project AccountUPN;
+    | project AccountUpn;
 SigninLogs
 | where TimeGenerated >= ago(1d)
 | where UserPrincipalName in (DisabledAccounts)
@@ -488,7 +488,7 @@ Provide `bag_unpack` with an output schema when possible. It avoids expensive sc
 ```kql
 datatable(TimeGenerated:datetime, Details:dynamic)
 [
-    now(), dynamic({"Account":"alice","SourceIp":"198.51.100.10","Score":72})
+    datetime(2026-09-16T12:00:00Z), dynamic({"Account":"alice","SourceIp":"198.51.100.10","Score":72})
 ]
 | evaluate bag_unpack(Details) : (*, Account:string, SourceIp:string, Score:long)
 | project TimeGenerated, Account, SourceIp, Score
@@ -649,7 +649,7 @@ Parsing or decoding shows content; it does not establish intent. Bound input siz
 DeviceProcessEvents
 | where Timestamp >= ago(1d)
 | where ProcessCommandLine has_any ("http://", "https://")
-| extend Url = extract(@"https?://[^\s\"']+", 0, ProcessCommandLine)
+| extend Url = extract(@"https?://[^\s""']+", 0, ProcessCommandLine)
 | extend ParsedUrl = parse_url(Url)
 | extend Host = tostring(ParsedUrl.Host)
 | where isnotempty(Host)
@@ -683,14 +683,14 @@ Source: [Cross-workspace queries](https://learn.microsoft.com/en-us/azure/azure-
 ```kql
 let SmallRightSide =
     IdentityInfo
-    | summarize arg_max(TimeGenerated, *) by AccountUPN
-    | project AccountUPN, Department, CriticalityLevel;
+    | summarize arg_max(Timestamp, *) by AccountUpn
+    | project AccountUpn, Department, CriticalityLevel;
 SigninLogs
 | where TimeGenerated >= ago(1h)                  // reduce time first
 | where ResultType != 0                           // selective predicate
 | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName
 | lookup kind=leftouter SmallRightSide             // enrich a reduced stream
-    on $left.UserPrincipalName == $right.AccountUPN
+    on $left.UserPrincipalName == $right.AccountUpn
 | project TimeGenerated, UserPrincipalName, IPAddress,
     AppDisplayName, Department, CriticalityLevel
 ```
@@ -709,6 +709,14 @@ Apply these defaults:
 10. Benchmark `materialize`, shuffle, serialization, and regex rather than assuming they help.
 
 Source: [KQL best practices](https://learn.microsoft.com/en-us/kusto/query/best-practices?view=microsoft-sentinel).
+
+These mixed-surface examples deliberately use `Timestamp` and `AccountUpn`
+for the unified Advanced Hunting `IdentityInfo` table, while `SigninLogs`
+retains the connected-workspace `TimeGenerated` and `UserPrincipalName`
+contract. The Log Analytics version of `IdentityInfo` instead uses
+`TimeGenerated` and `AccountUPN`; KQL identifiers are case-sensitive.
+
+Source: [Advanced Hunting `IdentityInfo`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityinfo-table), [Log Analytics `IdentityInfo`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityinfo).
 
 ### Scheduled-rule result contract
 

@@ -158,7 +158,15 @@ class BuildTests(unittest.TestCase):
             },
         )
         self.assertEqual(schema_errors, [])
+        self.assertEqual(builder.validate_all_kql_blocks(paths), [])
         self.assertEqual(builder.validate_query_contracts(records), [])
+        self.assertTrue(
+            all(
+                "Microsoft Defender portal Advanced Hunting"
+                in record.metadata["surfaces"]
+                for record in records
+            )
+        )
         bundle = builder.decode_verified_bundle(builder.ATTACK_CACHE.read_bytes())
         self.assertEqual(builder.validate_attack_mappings(records, bundle), [])
         self.assertEqual(len({record.query_id for record in records}), len(records))
@@ -194,7 +202,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(duplicate_ids, [])
         missing_fragments = sorted(set(inspector.fragment_links) - set(inspector.ids))
         self.assertEqual(missing_fragments, [])
-        self.assertEqual(inspector.search_units, 360)
+        self.assertEqual(inspector.search_units, 362)
         self.assertTrue(inspector.has_search_label)
         self.assertTrue(inspector.has_skip_link)
         self.assertEqual(

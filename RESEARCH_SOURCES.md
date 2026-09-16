@@ -1,6 +1,6 @@
 # Research source ledger
 
-Research cutoff: **2026-08-06**. This ledger records the primary sources used to ground the Markdown and HTML cheat sheet. Descriptions are paraphrased; follow the live source when product behavior changes.
+Research cutoff: **2026-09-16**. This ledger records the primary sources used to ground the Markdown and HTML cheat sheet. Descriptions are paraphrased; follow the live source when product behavior changes.
 
 ## MITRE ATT&CK Enterprise
 
@@ -43,6 +43,13 @@ Pinned v19.2 active Enterprise counts used for validation:
 
 - [Common KQL tasks for Microsoft Sentinel](https://learn.microsoft.com/en-us/kusto/query/tutorials/common-tasks-microsoft-sentinel?view=microsoft-sentinel) — security-oriented KQL pipeline examples.
 - [Microsoft Sentinel in the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal) — portal support timeline and execution-surface transition.
+- [Transition Sentinel to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) — migration behavior, retained workspace KQL, and product-surface guidance.
+- [Advanced Hunting with Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender) — connected workspace tables/functions, Auxiliary-table limitation, mixed-data behavior, and known limitations.
+- [Advanced Hunting query language](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language) and [best practices](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-best-practices) — Defender portal KQL syntax, time semantics, joins, scoping, and performance.
+- [Advanced Hunting schema naming changes](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-changes) — current replacements for retired tables and columns used by the build guard.
+- [Advanced Hunting `IdentityInfo`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityinfo-table) and [Log Analytics `IdentityInfo`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityinfo) — data-plane-specific time, casing, and type differences.
+- [Defender portal workspaces](https://learn.microsoft.com/en-us/azure/sentinel/workspaces-defender-portal) — workspace selection, cross-workspace, primary-workspace, and API constraints.
+- [Advanced Hunting custom functions](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-custom-functions) — use of Sentinel workspace functions and the custom-detection limitation.
 - [Sentinel hunting](https://learn.microsoft.com/en-us/azure/sentinel/hunting) — hunting workflow and operator guidance.
 - [Scheduled analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview) — query, scheduling, entity, grouping, and alert limits.
 - [Near-real-time rules](https://learn.microsoft.com/en-us/azure/sentinel/near-real-time-rules) — NRT behavior and constraints.

@@ -41,7 +41,18 @@ ATTACK_URL = (
 )
 ATTACK_RELEASE = "v19.2"
 ATTACK_SHA256 = "e85510f424a4b7c968c966aa3345bf09a3885f910dbdb93718ec999d30189b85"
-REVIEW_DATE = "2026-08-06"
+REVIEW_DATE = "2026-09-16"
+
+# Names removed from, or renamed in, the unified Defender portal Advanced
+# Hunting schema. Queries kept outside the portal are not rewritten
+# automatically, so fail the build if one reappears in this repository.
+RETIRED_DEFENDER_SCHEMA_NAMES: tuple[str, ...] = (
+    "AADSignInEventsBeta",
+    "AADSpnSignInEventsBeta",
+    "AIAgentsInfo",
+    "AadDeviceId",
+    "SourceProvider",
+)
 
 
 @dataclass(frozen=True)
@@ -792,14 +803,21 @@ def validate_query_contracts(records: Iterable[HuntRecord]) -> list[str]:
         query = record.query
         if not balanced_kql_delimiters(query):
             errors.append(f"{label}: KQL has unbalanced delimiters or quotes")
-        if "advanced hunting" in surface and not re.search(r"\bTimestamp\b", query):
-            errors.append(f"{label}: Advanced Hunting query must use/return Timestamp")
-        workspace_surface = any(
-            marker in surface
-            for marker in ("workspace", "log analytics", "scheduled-rule", "scheduled rule")
-        )
-        if workspace_surface and not re.search(r"\bTimeGenerated\b", query):
-            errors.append(f"{label}: workspace/scheduled query must use/return TimeGenerated")
+        if "microsoft defender portal advanced hunting" not in surface:
+            errors.append(f"{label}: surface must name Microsoft Defender portal Advanced Hunting")
+        defender_data = "defender xdr data" in surface
+        workspace_data = "sentinel workspace data" in surface
+        if defender_data and not re.search(r"\bTimestamp\b", query):
+            errors.append(f"{label}: Defender XDR query must use/return Timestamp")
+        if workspace_data and not re.search(r"\bTimeGenerated\b", query):
+            errors.append(f"{label}: Sentinel workspace query must use/return TimeGenerated")
+        if re.search(r"\b(?:search|union)\s+\*", query, re.I):
+            errors.append(f"{label}: Defender portal query cannot use unscoped search * or union *")
+        for retired_name in RETIRED_DEFENDER_SCHEMA_NAMES:
+            if re.search(rf"\b{re.escape(retired_name)}\b", query):
+                errors.append(
+                    f"{label}: query uses retired Defender schema name {retired_name}"
+                )
         if "scheduled" in surface:
             if re.search(r"\b(?:search|union)\s+\*", query, re.I):
                 errors.append(f"{label}: scheduled-rule query cannot use search * or union *")
@@ -1092,6 +1110,28 @@ def count_query_blocks(paths: Iterable[Path]) -> int:
     return sum(len(re.findall(r"^```(?:kql|kusto)\s*$", read_text(path), re.M | re.I)) for path in paths)
 
 
+def validate_all_kql_blocks(paths: Iterable[Path]) -> list[str]:
+    """Apply Defender portal compatibility guards to hunts and guide examples."""
+    errors: list[str] = []
+    fence_pattern = re.compile(
+        r"^```(?:kql|kusto)\s*$\n(.*?)^```\s*$", re.M | re.I | re.S
+    )
+    for path in paths:
+        for index, match in enumerate(fence_pattern.finditer(read_text(path)), start=1):
+            query = match.group(1)
+            label = f"{path.name}: KQL block {index}"
+            if not balanced_kql_delimiters(query):
+                errors.append(f"{label}: KQL has unbalanced delimiters or quotes")
+            if re.search(r"\b(?:search|union)\s+\*", query, re.I):
+                errors.append(f"{label}: Defender portal query cannot use unscoped search * or union *")
+            for retired_name in RETIRED_DEFENDER_SCHEMA_NAMES:
+                if re.search(rf"\b{re.escape(retired_name)}\b", query):
+                    errors.append(
+                        f"{label}: query uses retired Defender schema name {retired_name}"
+                    )
+    return errors
+
+
 def count_mapped_sections(paths: Iterable[Path]) -> int:
     return sum(
         len(re.findall(r"^###\s+.*?\bT\d{4}(?:\.\d{3})?\b", read_text(path), re.M | re.I))
@@ -1172,6 +1212,7 @@ def build(*, output: Path, offline: bool, refresh_attack: bool, check_only: bool
         raise FileNotFoundError("Missing Markdown source files: " + ", ".join(missing))
     paths = [ROOT / name for name in DOCUMENT_FILES]
     source_errors = validate_sources(paths)
+    source_errors.extend(validate_all_kql_blocks(paths))
     hunt_records, hunt_errors = parse_hunt_records(paths)
     source_errors.extend(hunt_errors)
     source_errors.extend(validate_query_contracts(hunt_records))

@@ -16,7 +16,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > technique_name:: Command Obfuscation
 > query_name:: Encoded or fragmented interpreter command lines
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -27,7 +27,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, command obfuscation, endpoint
 
 **Detection hypothesis:** Interpreters launched with encoded payload switches, in-memory decoding, invocation aliases, or shell metacharacter fragmentation may be concealing command intent from users and simple controls.
@@ -95,7 +95,7 @@ The query restricts processing to common interpreters, applies a small explainab
 > technique_name:: Rename Legitimate Utilities
 > query_name:: Filename disagrees with embedded original name
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -106,7 +106,7 @@ The query restricts processing to common interpreters, applies a small explainab
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, masquerading, renamed binary, endpoint
 
 **Detection hypothesis:** A Microsoft utility whose running filename differs from the original filename embedded in version metadata may have been renamed to disguise its function.
@@ -170,7 +170,7 @@ The query compares the observed process filename with version metadata for selec
 > technique_name:: Double File Extension
 > query_name:: Executable content disguised behind a document suffix
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -181,7 +181,7 @@ The query compares the observed process filename with version metadata for selec
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, masquerading, double extension, endpoint
 
 **Detection hypothesis:** A newly created or renamed file ending in an executable extension but immediately preceded by a common document or image extension may be disguising its true type.
@@ -243,7 +243,7 @@ The query filters recent create and rename events with a regex that requires a d
 > technique_name:: Process Injection
 > query_name:: Remote-thread and process-manipulation telemetry
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -254,7 +254,7 @@ The query filters recent create and rename events with a regex that requires a d
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, process injection, Defender XDR
 
 **Detection hypothesis:** Defender endpoint events for remote-thread, APC, or remote thread-context manipulation can expose attempts to execute code inside another process.
@@ -318,7 +318,7 @@ The query selects recent process-manipulation action types and groups them by ta
 > technique_name:: File Deletion
 > query_name:: Burst deletion by one process across directories
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -329,7 +329,7 @@ The query selects recent process-manipulation action types and groups them by ta
 > schedule:: Every 1 hour over 1 day
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, file deletion, indicator removal
 
 **Detection hypothesis:** One process deleting many files across numerous directories in a short window may be removing tooling, output, or other evidence.
@@ -386,7 +386,7 @@ The query groups delete events into 15-minute device/process windows and keeps e
 > technique_name:: Mshta
 > query_name:: Remote or inline HTML application execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -397,7 +397,7 @@ The query groups delete events into 15-minute device/process windows and keeps e
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, system binary proxy execution, mshta
 
 **Detection hypothesis:** `mshta.exe` executing a remote URL or inline JavaScript/VBScript can proxy adversary code through a trusted Windows binary.
@@ -453,7 +453,7 @@ The query restricts process events to MSHTA and requires a remote protocol or in
 > technique_name:: NTFS File Attributes
 > query_name:: Alternate data stream command activity
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -464,7 +464,7 @@ The query restricts process events to MSHTA and requires a remote protocol or in
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, hide artifacts, alternate data stream
 
 **Detection hypothesis:** Shell or PowerShell commands that enumerate, write, or reference named NTFS streams may be hiding payloads or data outside the default file stream.
@@ -520,7 +520,7 @@ The query limits processing to tools capable of manipulating streams and selects
 > technique_name:: Delay Execution
 > query_name:: Long shell sleep or timeout command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -531,7 +531,7 @@ The query limits processing to tools capable of manipulating streams and selects
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, delay execution, sandbox evasion
 
 **Detection hypothesis:** A shell command explicitly delaying execution for at least 30 seconds may be attempting to outwait automated analysis or sequence later activity.
@@ -582,7 +582,7 @@ The query selects common delay-capable processes and matches numeric command for
 > technique_name:: System Checks
 > query_name:: Virtual-machine and sandbox artifact discovery
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -593,7 +593,7 @@ The query selects common delay-capable processes and matches numeric command for
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, sandbox evasion, virtualization checks
 
 **Detection hypothesis:** A process querying several virtualization vendor, sandbox, low-resource, or analysis artifacts may be deciding whether to suppress malicious behavior.
@@ -655,7 +655,7 @@ The query selects inventory-capable utilities, matches virtualization and analys
 > technique_name:: Email Spoofing
 > query_name:: Inbound sender-domain mismatch or failed authentication
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -666,7 +666,7 @@ The query selects inventory-capable utilities, matches virtualization and analys
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Stealth, social engineering, email spoofing
 
 **Detection hypothesis:** An inbound message with a visible From domain differing from the envelope sender or with failed SPF, DKIM, DMARC, or composite authentication may be disguising its origin.
@@ -737,7 +737,7 @@ The query compares header and envelope sender domains and searches standardized 
 > technique_name:: Timestomp
 > query_name:: Sysmon file creation-time change
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: WindowsEvent
 > asim_schemas:: None
 > data_connectors:: Windows Event Logs via Azure Monitor Agent data collection rule; Sysmon Operational channel
@@ -748,7 +748,7 @@ The query compares header and envelope sender domains and searches standardized 
 > schedule:: 30m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1070.006, sysmon, timestomp, windows-event, hunting
 
 - **Detection hypothesis:** A process explicitly changing a file's creation timestamp may be making a newly introduced artifact resemble older trusted content.
@@ -809,7 +809,7 @@ WindowsEvent
 > technique_name:: Invalid Code Signature
 > query_name:: Executed signed file fails trust validation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `DeviceProcessEvents`, `DeviceFileCertificateInfo`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -820,7 +820,7 @@ WindowsEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1036.001, defender-xdr, code-signing, masquerading, hunting
 
 - **Detection hypothesis:** Execution of a file that contains a signature but fails Windows trust validation can indicate a forged, damaged, revoked, or otherwise deceptive signature intended to make the file appear legitimate.
@@ -881,7 +881,7 @@ DeviceProcessEvents
 > technique_name:: Email Hiding Rules
 > query_name:: Inbox rule configured to conceal messages
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -892,7 +892,7 @@ DeviceProcessEvents
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1564.008, exchange-online, inbox-rule, email-hiding, hunting
 
 - **Detection hypothesis:** A successful inbox-rule change that deletes, marks as read, or moves matching messages can conceal security notices or other evidence from the mailbox owner.
@@ -953,7 +953,7 @@ OfficeActivity
 > technique_name:: Regsvr32
 > query_name:: Remote scriptlet executed through Regsvr32
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -964,7 +964,7 @@ OfficeActivity
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.010, defender-xdr, regsvr32, scriptlet, hunting
 
 - **Detection hypothesis:** `regsvr32.exe` loading `scrobj.dll` with an HTTP(S) `/i:` scriptlet location can proxy execution through a trusted Windows binary while avoiding normal application launch controls.
@@ -1018,7 +1018,7 @@ DeviceProcessEvents
 > technique_name:: Right-to-Left Override
 > query_name:: File created with a right-to-left override character
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1029,7 +1029,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1036.002, defender-xdr, unicode, masquerading, hunting
 
 - **Detection hypothesis:** A newly created or renamed file containing U+202E can reverse the displayed suffix and disguise executable or script content as a benign document.
@@ -1088,7 +1088,7 @@ DeviceFileEvents
 > technique_name:: Clear Command History
 > query_name:: Shell history artifact deleted or truncated
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1099,7 +1099,7 @@ DeviceFileEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1070.003, defender-xdr, shell-history, file-deletion, hunting
 
 - **Detection hypothesis:** Deleting a known shell history file, or modifying it to a zero-byte file, can remove evidence of interactive commands.
@@ -1156,7 +1156,7 @@ DeviceFileEvents
 > technique_name:: Clear Mailbox Data
 > query_name:: Burst of audited mailbox-item deletion
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -1167,7 +1167,7 @@ DeviceFileEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1070.008, exchange-online, mailbox, deletion, hunting
 
 - **Detection hypothesis:** A concentrated sequence of soft, hard, or Deleted Items moves by one actor against a mailbox may represent evidence removal after mailbox access.
@@ -1229,7 +1229,7 @@ OfficeActivity
 > technique_name:: Rundll32
 > query_name:: Rundll32 invokes inline script or a remote DLL
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1240,7 +1240,7 @@ OfficeActivity
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.011, defender-xdr, rundll32, proxy-execution, hunting
 
 - **Detection hypothesis:** Rundll32 executing the mshtml JavaScript handler or loading a DLL from HTTP(S) or a UNC path can proxy attacker-controlled code through a trusted Windows binary.
@@ -1306,7 +1306,7 @@ DeviceProcessEvents
 > technique_name:: Compiled HTML File
 > query_name:: HH.exe opens a remote compiled HTML file
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1317,7 +1317,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.001, defender-xdr, hh, chm, proxy-execution, hunting
 
 - **Detection hypothesis:** Microsoft HTML Help opening a CHM directly from HTTP(S) or a UNC share can proxy script or executable content through the trusted HH.exe binary.
@@ -1375,7 +1375,7 @@ DeviceProcessEvents
 > technique_name:: CMSTP
 > query_name:: CMSTP installs an INF in unattended mode
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1386,7 +1386,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.003, defender-xdr, cmstp, inf, proxy-execution, hunting
 
 - **Detection hypothesis:** CMSTP invoked with an explicit INF and silent or no-interface switch can execute INF-defined commands through a signed Windows binary with little user interaction.
@@ -1443,7 +1443,7 @@ DeviceProcessEvents
 > technique_name:: InstallUtil
 > query_name:: InstallUtil invokes an assembly with logging suppression
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1454,7 +1454,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.004, defender-xdr, installutil, dotnet, proxy-execution, hunting
 
 - **Detection hypothesis:** InstallUtil executing an EXE or DLL while suppressing its normal log and console output is a characteristic signed-binary proxy-execution pattern.
@@ -1510,7 +1510,7 @@ DeviceProcessEvents
 > technique_name:: Msiexec
 > query_name:: Msiexec installs a package from a remote location
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1521,7 +1521,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.007, defender-xdr, msiexec, msi, remote-package, hunting
 
 - **Detection hypothesis:** Msiexec installing an MSI directly from HTTP(S) or a UNC share can retrieve and execute attacker-controlled installer actions through a trusted Windows service path.
@@ -1581,7 +1581,7 @@ DeviceProcessEvents
 > technique_name:: Odbcconf
 > query_name:: Odbcconf registers an explicit DLL
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1592,7 +1592,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1218.008, defender-xdr, odbcconf, regsvr, dll, hunting
 
 - **Detection hypothesis:** Odbcconf using its REGSVR action to load a specified DLL can proxy attacker-controlled library execution through a signed Windows utility.
@@ -1648,7 +1648,7 @@ DeviceProcessEvents
 > technique_name:: PubPrn
 > query_name:: PubPrn requests a remote scriptlet
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1659,7 +1659,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1216.001, defender-xdr, pubprn, scriptlet, proxy-execution, hunting
 
 - **Detection hypothesis:** Cscript or Wscript executing PubPrn.vbs with a remote `script:` target can retrieve and run scriptlet content through a signed Windows script.
@@ -1718,7 +1718,7 @@ DeviceProcessEvents
 > technique_name:: XSL Script Processing
 > query_name:: Signed utility processes a remote XSL stylesheet
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1729,7 +1729,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, stealth, T1220, defender-xdr, wmic, msxsl, xsl, hunting
 
 - **Detection hypothesis:** WMIC's `/format:` capability or Msxsl processing a stylesheet from HTTP(S) or a UNC share can execute embedded script through a trusted or expected binary.

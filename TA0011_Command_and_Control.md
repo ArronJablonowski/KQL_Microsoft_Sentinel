@@ -16,7 +16,7 @@
 > technique_name:: Web Protocols
 > query_name:: Repeated HTTP requests to an IP-literal URL
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: Microsoft Sentinel ASIM Web Session-compatible web proxy, firewall, or endpoint source
@@ -27,7 +27,7 @@
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ASIM, HTTP
 
 * Detection hypothesis: Repeated web requests that address a server directly by IPv4 literal can indicate simple HTTP-based command and control that avoids DNS.
@@ -86,7 +86,7 @@ The query resolves the requested host from an absolute URL or ASIM host fields, 
 > technique_name:: DNS
 > query_name:: High-volume long DNS subdomains from one client
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_Dns
 > asim_schemas:: DNS
 > data_connectors:: Microsoft Sentinel ASIM DNS-compatible resolver, firewall, or endpoint source
@@ -97,7 +97,7 @@ The query resolves the requested host from an absolute URL or ASIM host fields, 
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ASIM, DNS
 
 * Detection hypothesis: Numerous unique queries with unusually long first labels from one client can indicate commands or data encoded into DNS requests.
@@ -154,7 +154,7 @@ The hunt normalizes each full query name, extracts its first label, and measures
 > technique_name:: Domain Generation Algorithms
 > query_name:: Many failed algorithmic-looking domains
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_Dns
 > asim_schemas:: DNS
 > data_connectors:: Microsoft Sentinel ASIM DNS-compatible resolver, firewall, or endpoint source
@@ -165,7 +165,7 @@ The hunt normalizes each full query name, extracts its first label, and measures
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ASIM, DGA
 
 * Detection hypothesis: A client producing many unique NXDOMAIN results for long second-level labels can be cycling through domains generated to locate active C2 infrastructure.
@@ -220,7 +220,7 @@ The query pushes the NXDOMAIN filter into the ASIM parser, extracts the candidat
 > technique_name:: Non-Standard Port
 > query_name:: Script or transfer client connecting on an unusual port
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -231,7 +231,7 @@ The query pushes the NXDOMAIN filter into the ASIM parser, extracts the candidat
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Port
 
 * Detection hypothesis: A shell, interpreter, or transfer client connecting successfully to a high, uncommon destination port can indicate C2 moved away from its protocol's expected port.
@@ -280,7 +280,7 @@ The hunt keeps successful high-port connections from command, script, and transf
 > technique_name:: IDE Tunneling
 > query_name:: Visual Studio Code remote tunnel started from the CLI
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -291,7 +291,7 @@ The hunt keeps successful high-port connections from command, script, and transf
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, IDE_Tunneling, Visual_Studio_Code
 
 * Detection hypothesis: Starting the documented Visual Studio Code `tunnel` CLI command on a system that is not approved for remote development can establish an interactive remote-access channel.
@@ -341,7 +341,7 @@ The hunt selects Visual Studio Code CLI process creation and requires `tunnel` a
 > technique_name:: Domain Fronting
 > query_name:: TLS-inspected firewall FQDN differs from target URL host
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; interactive investigation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); interactive investigation
 > sentinel_tables:: AZFWApplicationRule
 > asim_schemas:: None
 > data_connectors:: Azure Firewall Premium application-rule resource logs with TLS inspection
@@ -352,7 +352,7 @@ The hunt selects Visual Studio Code CLI process creation and requires `tunnel` a
 > schedule:: Interactive hunt only; validate Fqdn provenance and expected proxy rewrites before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Domain_Fronting, Azure_Firewall, TLS_Inspection
 
 * Detection hypothesis: Repeated allowed TLS-inspected HTTPS requests where Azure Firewall's recorded FQDN differs from the hostname in the decoded target URL can be compatible with an SNI-to-Host mismatch used for domain fronting.
@@ -417,7 +417,7 @@ The query limits input to allowed, decrypted HTTPS application-rule events, extr
 > technique_name:: Publish/Subscribe Protocols
 > query_name:: Command-line MQTT client connects to a public broker
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -428,7 +428,7 @@ The query limits input to allowed, decrypted HTTPS application-rule events, extr
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Publish_Subscribe, MQTT
 
 * Detection hypothesis: A command-line MQTT publisher or subscriber establishing a successful connection to a public broker from an endpoint outside approved IoT or messaging workflows can provide a broker-mediated C2 channel.
@@ -494,7 +494,7 @@ The hunt begins with successful public network connections, requires a recognize
 > technique_name:: Non-Application Layer Protocol
 > query_name:: ICMP tunnel or custom-payload utility execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -505,7 +505,7 @@ The hunt begins with successful public network connections, requires a recognize
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ICMP, Tunnel, Raw_Protocol
 
 * Detection hypothesis: Execution of a named ICMP tunnel utility, or a packet-crafting tool configured for ICMP with custom payload or signature data, can establish a non-application-layer communication channel.
@@ -571,7 +571,7 @@ The query matches known ICMP tunnel executables directly and otherwise requires 
 > technique_name:: Remote Desktop Software
 > query_name:: Remote-access software execution from user-writable paths
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -582,7 +582,7 @@ The query matches known ICMP tunnel executables directly and otherwise requires 
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Remote_Access
 
 * Detection hypothesis: Commercial remote-desktop software running from downloads, temporary, public, or AppData paths may represent portable or unauthorized remote access.
@@ -629,7 +629,7 @@ The query identifies a focused set of remote-access products and requires execut
 > technique_name:: Ingress Tool Transfer
 > query_name:: Native utility downloading executable content
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -640,7 +640,7 @@ The query identifies a focused set of remote-access products and requires execut
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Download
 
 * Detection hypothesis: Native transfer utilities or script interpreters retrieving executable, library, script, or archive content from a URL may be bringing adversary tooling into the environment.
@@ -689,7 +689,7 @@ The hunt requires both a transfer-capable process pattern and a URL ending in a 
 > technique_name:: Protocol Tunneling
 > query_name:: Tunnel or reverse-proxy utility command line
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -700,7 +700,7 @@ The hunt requires both a transfer-capable process pattern and a URL ending in a 
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Tunnel
 
 * Detection hypothesis: Reverse-tunnel, proxy, and port-forward commands can encapsulate C2 or pivot traffic through an allowed protocol.
@@ -749,7 +749,7 @@ The query matches common tunneling binaries or SSH forwarding switches and requi
 > technique_name:: Port Knocking
 > query_name:: Failed port sequence followed by a successful connection
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, or endpoint source
@@ -760,7 +760,7 @@ The query matches common tunneling binaries or SSH forwarding switches and requi
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ASIM, Port_Knocking
 
 * Detection hypothesis: A short series of failed connections to several destination ports followed by a successful connection from the same source to the same host may represent port knocking.
@@ -833,7 +833,7 @@ The hunt sorts failed sessions, assigns contiguous source/destination sequences 
 > technique_name:: Fallback Channels
 > query_name:: Repeated connection failure followed by an alternate public channel
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -844,7 +844,7 @@ The hunt sorts failed sessions, assigns contiguous source/destination sequences 
 > schedule:: Interactive hunt only; establish application baselines and a cadence-plus-ingestion-delay filter before scheduled-rule conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Fallback_Channels, Connection_Failure, Alternate_Channel, Correlation
 
 * Detection hypothesis: A non-browser process that repeatedly fails against one public endpoint and then quickly succeeds against a different endpoint, port, or protocol may be switching to a fallback command-and-control channel.
@@ -935,7 +935,7 @@ The query aggregates at least three failures to one public destination within te
 > technique_name:: Encrypted Channel
 > query_name:: TLS or HTTPS observed on unusual destination ports
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, proxy, or endpoint source
@@ -946,7 +946,7 @@ The query aggregates at least three failures to one public destination within te
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, ASIM, TLS
 
 * Detection hypothesis: Successful TLS, SSL, or HTTPS sessions on ports outside common web and secure-management ranges may be encrypted C2 hidden on an unusual service port.
@@ -1003,7 +1003,7 @@ The query requires the reporting product to identify an encrypted application pr
 > technique_name:: File Transfer Protocols
 > query_name:: Rare external file-transfer channel with repeated sessions
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Any enabled connector with an ASIM Network Session parser that identifies application protocols
@@ -1014,7 +1014,7 @@ The query requires the reporting product to identify an encrypted application pr
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, File_Transfer, ASIM
 
 * Detection hypothesis: Repeated file-transfer protocol sessions from an internal source to a previously rare external destination can represent a command channel concealed in otherwise legitimate transfer traffic.
@@ -1079,7 +1079,7 @@ A thirteen-day destination baseline is compared with current recurring outbound 
 > technique_name:: Mail Protocols
 > query_name:: New process-to-destination mail-protocol channel
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1090,7 +1090,7 @@ A thirteen-day destination baseline is compared with current recurring outbound 
 > schedule:: Interactive hunt only; externalize baseline/state and bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Mail_Protocol, Endpoint
 
 * Detection hypothesis: A process that has little or no history contacting a public mail service suddenly establishing repeated SMTP, POP, or IMAP sessions can be using mail protocols for command exchange.
@@ -1161,7 +1161,7 @@ The query builds a process-to-destination history for mail-service ports, aggreg
 > technique_name:: Internal Proxy
 > query_name:: Windows PortProxy registry configuration created or changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceRegistryEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1172,7 +1172,7 @@ The query builds a process-to-destination history for mail-service ports, aggreg
 > schedule:: Interactive hunt only; bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Internal_Proxy, PortProxy
 
 * Detection hypothesis: Creating or changing a Windows TCP/IP PortProxy listener can turn a compromised internal host into a traffic relay that conceals or concentrates C2 communications.
@@ -1235,7 +1235,7 @@ The hunt scopes registry creation and value changes to the Windows PortProxy ser
 > technique_name:: Fast Flux DNS
 > query_name:: Rapid domain-to-IP replacement across adjacent windows
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1246,7 +1246,7 @@ The hunt scopes registry creation and value changes to the Windows PortProxy ser
 > schedule:: Interactive hunt only; evaluate completed bins and bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Command_and_Control, Fast_Flux, DNS
 
 * Detection hypothesis: A domain whose public destination set rapidly replaces several addresses between adjacent short windows may be using fast-flux infrastructure to hide a C2 channel.

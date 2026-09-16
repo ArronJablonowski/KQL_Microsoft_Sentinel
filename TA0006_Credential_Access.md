@@ -14,7 +14,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Credential Acc
 > technique_name:: Password Spraying
 > query_name:: One source failing across many Entra users
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SigninLogs
 > asim_schemas:: Authentication concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -25,7 +25,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Credential Acc
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1110.003, signinlogs, password-spray, hunting
 
 - **Detection hypothesis:** A single IP producing invalid-credential failures for many distinct users within a short window can indicate password spraying.
@@ -81,7 +81,7 @@ SigninLogs
 > technique_name:: Password Guessing
 > query_name:: Repeated authentication failures for one account
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_Authentication`
 > asim_schemas:: Authentication
 > data_connectors:: Any enabled connector with an ASIM Authentication parser
@@ -92,7 +92,7 @@ SigninLogs
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1110.001, asim, authentication, password-guessing, hunting
 
 - **Detection hypothesis:** Many failed authentication attempts against one account from a source in a short interval can indicate password guessing.
@@ -146,7 +146,7 @@ _Im_Authentication(starttime=ago(Lookback), eventresult="Failure")
 > technique_name:: LSASS Memory
 > query_name:: Command line targeting an LSASS memory dump
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -157,7 +157,7 @@ _Im_Authentication(starttime=ago(Lookback), eventresult="Failure")
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.001, defender-xdr, lsass, hunting
 
 - **Detection hypothesis:** A process command line referencing LSASS together with a memory-dump primitive is likely credential-dumping activity unless tied to an approved diagnostic workflow.
@@ -208,7 +208,7 @@ DeviceProcessEvents
 > technique_name:: DCSync
 > query_name:: Directory replication rights requested by a non-machine account
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -219,7 +219,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.006, securityevent, dcsync, hunting
 
 - **Detection hypothesis:** A non-machine identity exercising directory replication extended rights can indicate DCSync credential theft.
@@ -271,7 +271,7 @@ SecurityEvent
 > technique_name:: Kerberoasting
 > query_name:: Burst of RC4 service-ticket requests
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -282,7 +282,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1558.003, securityevent, kerberos, hunting
 
 - **Detection hypothesis:** A client requesting RC4-encrypted tickets for many non-machine services in a short period can indicate Kerberoasting enumeration.
@@ -344,7 +344,7 @@ SecurityEvent
 > technique_name:: Credentials In Files
 > query_name:: Command-line search for credential material
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -355,7 +355,7 @@ SecurityEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.001, defender-xdr, files, hunting
 
 - **Detection hypothesis:** Shell or search utilities looking for password/secret tokens in configuration, history, key, or environment files can indicate credential discovery.
@@ -412,7 +412,7 @@ DeviceProcessEvents
 > technique_name:: Credentials from Web Browsers
 > query_name:: Browser credential-store targeting utility
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -423,7 +423,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1555.003, defender-xdr, browser, hunting
 
 - **Detection hypothesis:** A known credential utility or command-line database tool targeting browser login/cookie stores can indicate theft of saved credentials or sessions.
@@ -482,7 +482,7 @@ DeviceProcessEvents
 > technique_name:: Cloud Instance Metadata API
 > query_name:: Workload access to the link-local metadata endpoint
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_NetworkSession`
 > asim_schemas:: NetworkSession
 > data_connectors:: Any enabled connector with an ASIM NetworkSession parser
@@ -493,7 +493,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.005, asim, network, cloud-metadata, hunting
 
 - **Detection hypothesis:** Unexpected workload traffic to `169.254.169.254` may indicate an attempt to retrieve instance identity or temporary cloud credentials.
@@ -542,7 +542,7 @@ _Im_NetworkSession(starttime=ago(Lookback), dstportnumber=80)
 > technique_name:: AS-REP Roasting
 > query_name:: Kerberos TGT issued without pre-authentication
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: WindowsEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent data collection rule
@@ -553,7 +553,7 @@ _Im_NetworkSession(starttime=ago(Lookback), dstportnumber=80)
 > schedule:: 30m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1558.004, kerberos, as-rep-roasting, windows-event, hunting
 
 - **Detection hypothesis:** A successful Kerberos TGT request with pre-authentication type 0 exposes an AS-REP that can be captured for offline password cracking, especially when requested from an unusual source.
@@ -615,7 +615,7 @@ WindowsEvent
 > technique_name:: Multi-Factor Authentication Request Generation
 > query_name:: Burst of failed authenticator challenges
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SigninLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID
@@ -626,7 +626,7 @@ WindowsEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1621, entra-id, mfa-fatigue, authenticator, hunting
 
 - **Detection hypothesis:** Multiple unsuccessful push-capable authenticator steps for one identity and source in a short window can represent deliberate MFA request generation intended to obtain an accidental or fatigue-driven approval.
@@ -692,7 +692,7 @@ SigninLogs
 > technique_name:: Cloud Secrets Management Stores
 > query_name:: Burst of successful Azure Key Vault secret reads
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AZKVAuditLogs
 > asim_schemas:: None
 > data_connectors:: Azure Key Vault diagnostic settings with the resource-specific AZKVAuditLogs table
@@ -703,7 +703,7 @@ SigninLogs
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1555.006, azure-key-vault, secrets, cloud, hunting
 
 - **Detection hypothesis:** A short burst retrieving many distinct Key Vault secrets, especially after a list operation, can indicate credential harvesting from a cloud secrets-management store.
@@ -767,7 +767,7 @@ AZKVAuditLogs
 > technique_name:: NTDS
 > query_name:: Native NTDS database extraction workflow
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -778,7 +778,7 @@ AZKVAuditLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.003, defender-xdr, ntds, domain-controller, hunting
 
 - **Detection hypothesis:** `ntdsutil` creating installation media or `esentutl` copying `ntds.dit` is a high-specificity attempt to extract the Active Directory credential database.
@@ -835,7 +835,7 @@ DeviceProcessEvents
 > technique_name:: Security Account Manager
 > query_name:: SAM and SYSTEM registry hives saved by one workflow
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -846,7 +846,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.002, defender-xdr, sam, registry-hive, hunting
 
 - **Detection hypothesis:** Saving both the SAM and SYSTEM registry hives through Reg.exe under the same parent workflow can stage local password hashes and the boot-key material required to decrypt them.
@@ -920,7 +920,7 @@ DeviceProcessEvents
 > technique_name:: Windows Credential Manager
 > query_name:: Non-broker process reads a Credential Manager vault artifact
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: FileEvent concept; raw table used
 > data_connectors:: Windows Security Events via Azure Monitor Agent with Audit File System and targeted SACLs
@@ -931,7 +931,7 @@ DeviceProcessEvents
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1555.004, securityevent, credential-manager, object-access, hunting
 
 - **Detection hypothesis:** A process outside the normal Windows credential brokers directly reading files beneath Microsoft Credential or Vault storage can indicate offline collection of protected credential material.
@@ -990,7 +990,7 @@ SecurityEvent
 > technique_name:: Forced Authentication
 > query_name:: Successful SMB connection to a public address
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceNetworkEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1001,7 +1001,7 @@ SecurityEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1187, defender-xdr, smb, ntlm, forced-authentication, hunting
 
 - **Detection hypothesis:** A Windows endpoint successfully opening SMB to a public destination is an external-SMB investigation lead that can follow a malicious UNC reference or other forced-authentication primitive.
@@ -1059,7 +1059,7 @@ DeviceNetworkEvents
 > technique_name:: Group Policy Preferences
 > query_name:: Process explicitly searches SYSVOL for cpassword
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1070,7 +1070,7 @@ DeviceNetworkEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.006, defender-xdr, group-policy-preferences, sysvol, cpassword, hunting
 
 - **Detection hypothesis:** A process explicitly searching SYSVOL content for the cpassword attribute is attempting to locate reversibly encrypted legacy Group Policy Preferences credentials.
@@ -1139,7 +1139,7 @@ DeviceProcessEvents
 > technique_name:: LSA Secrets
 > query_name:: SECURITY and SYSTEM registry hives saved by one workflow
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1150,7 +1150,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.004, defender-xdr, lsa-secrets, registry-hive, hunting
 
 - **Detection hypothesis:** Saving both the SECURITY and SYSTEM registry hives with Reg.exe under one parent workflow can stage encrypted LSA secret material and the boot-key data required to decrypt it.
@@ -1223,7 +1223,7 @@ DeviceProcessEvents
 > technique_name:: /etc/passwd and /etc/shadow
 > query_name:: Process reads or stages the shadow password file
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1234,7 +1234,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1003.008, defender-xdr, passwd, shadow, credential-dumping, hunting
 
 - **Detection hypothesis:** A read, copy, archive, or merge utility explicitly targeting `/etc/shadow` can stage password hashes for offline cracking.
@@ -1297,7 +1297,7 @@ DeviceProcessEvents
 > technique_name:: Credentials in Registry
 > query_name:: Command queries a credential-bearing registry value
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1308,7 +1308,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.002, defender-xdr, registry, defaultpassword, putty, hunting
 
 - **Detection hypothesis:** Reg.exe or PowerShell querying a registry path and value known to store a logon, proxy, or remote-access password can expose reusable credentials.
@@ -1382,7 +1382,7 @@ DeviceProcessEvents
 > technique_name:: Shell History
 > query_name:: Utility reads or stages a shell-history artifact
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1393,7 +1393,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.003, defender-xdr, shell-history, powershell-history, hunting
 
 - **Detection hypothesis:** A read, search, copy, or archive utility explicitly targeting Bash, Zsh, Fish, or PowerShell history can expose passwords, tokens, connection strings, and privileged commands retained there.
@@ -1461,7 +1461,7 @@ DeviceProcessEvents
 > technique_name:: Private Keys
 > query_name:: Commands export or stage private-key material
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1472,7 +1472,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1552.004, defender-xdr, private-key, pfx, ssh, hunting
 
 - **Detection hypothesis:** Exporting a certificate with its private key or copying/archiving a named SSH private-key artifact can stage authentication material for reuse.
@@ -1549,7 +1549,7 @@ DeviceProcessEvents
 > technique_name:: Reversible Encryption
 > query_name:: PowerShell enables reversible password storage
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1560,7 +1560,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, credential-access, T1556.005, defender-xdr, active-directory, reversible-encryption, hunting
 
 - **Detection hypothesis:** An Active Directory PowerShell cmdlet explicitly enabling reversible password encryption for an account or domain policy can cause future password changes to be stored in a recoverable form.

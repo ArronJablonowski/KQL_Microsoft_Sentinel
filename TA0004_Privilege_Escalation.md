@@ -14,7 +14,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Privilege Esca
 > technique_name:: Additional Local or Domain Groups
 > query_name:: Account added to a privileged Windows group
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: UserManagement concept; raw table used
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -25,7 +25,7 @@ These behavior-based hunting starters cover selected ATT&CK v19.2 Privilege Esca
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1098.007, securityevent, group-membership, hunting
 
 - **Detection hypothesis:** Adding an identity to a privileged local, global, or universal group can immediately expand access and provide durable privilege.
@@ -75,7 +75,7 @@ SecurityEvent
 > technique_name:: Additional Cloud Roles
 > query_name:: Microsoft Entra directory role membership added
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -86,7 +86,7 @@ SecurityEvent
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1098.003, entra-id, role, hunting
 
 - **Detection hypothesis:** A successful directory-role assignment can grant cloud control-plane privileges to a user or service principal.
@@ -143,7 +143,7 @@ AuditLogs
 > technique_name:: Temporary Elevated Cloud Access
 > query_name:: Privileged Identity Management role activation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -154,7 +154,7 @@ AuditLogs
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.005, entra-id, pim, hunting
 
 - **Detection hypothesis:** An unusual PIM activation can provide a compromised or malicious identity temporary privileged access while blending into legitimate just-in-time administration.
@@ -210,7 +210,7 @@ AuditLogs
 > technique_name:: Bypass User Account Control
 > query_name:: Auto-elevating binary with unusual parent
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -221,7 +221,7 @@ AuditLogs
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.002, defender-xdr, uac, hunting
 
 - **Detection hypothesis:** A known auto-elevating Windows binary started by an uncommon process may indicate UAC bypass activity.
@@ -271,7 +271,7 @@ DeviceProcessEvents
 > technique_name:: Sudo and Sudo Caching
 > query_name:: High-impact command launched through sudo
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: ASIM `_Im_ProcessCreate`
 > asim_schemas:: ProcessEvent
 > data_connectors:: Any enabled connector with an ASIM ProcessEvent parser
@@ -282,7 +282,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.003, asim, sudo, hunting
 
 - **Detection hypothesis:** `sudo` used to launch shells, modify permissions, alter accounts, or write protected configuration is worth reviewing outside established administration patterns.
@@ -331,7 +331,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > technique_name:: Scheduled Task
 > query_name:: Task configured for SYSTEM or highest privileges
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -342,7 +342,7 @@ _Im_ProcessCreate(starttime=ago(Lookback))
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, execution, persistence, T1053.005, scheduled-task, hunting
 
 - **Detection hypothesis:** A task registered to run as SYSTEM or with the highest available privilege can convert task-creation rights into elevated execution.
@@ -394,7 +394,7 @@ SecurityEvent
 > technique_name:: Windows Service
 > query_name:: LocalSystem service from a user-writable path
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent
@@ -405,7 +405,7 @@ SecurityEvent
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1543.003, service, hunting
 
 - **Detection hypothesis:** A service configured as LocalSystem but loading an image from a user-writable path creates an elevated execution opportunity.
@@ -458,7 +458,7 @@ SecurityEvent
 > technique_name:: Trust Modification
 > query_name:: Federated-domain or trust configuration changed
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AuditLogs
 > asim_schemas:: AuditEvent concept; raw table used
 > data_connectors:: Microsoft Entra ID
@@ -469,7 +469,7 @@ SecurityEvent
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, defense-impairment, T1484.002, entra-id, trust, hunting
 
 - **Detection hypothesis:** An unexpected change to federation or domain authentication trust can redirect or weaken authentication and expand effective privilege.
@@ -527,7 +527,7 @@ AuditLogs
 > technique_name:: Escape to Host
 > query_name:: Escape-capable Kubernetes workload admitted
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAudit
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings with the resource-specific AKSAudit table
@@ -538,7 +538,7 @@ AuditLogs
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1611, aks, kubernetes, container-escape, hunting
 
 - **Detection hypothesis:** A newly admitted workload that requests host namespaces, a privileged container, or a sensitive host mount has the primitives commonly used to escape a container and act with host-level privilege.
@@ -615,7 +615,7 @@ union HostNamespace, PrivilegedContainer, SensitiveHostMount
 > technique_name:: Setuid and Setgid
 > query_name:: Set-user-ID or set-group-ID permission assigned
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -626,7 +626,7 @@ union HostNamespace, PrivilegedContainer, SensitiveHostMount
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.001, defender-xdr, setuid, setgid, hunting
 
 - **Detection hypothesis:** A user or process assigning a set-user-ID or set-group-ID mode to a file can create a durable path for execution with the file owner's or group's privilege.
@@ -679,7 +679,7 @@ DeviceProcessEvents
 > technique_name:: Elevated Execution with Prompt
 > query_name:: Explicit administrator-prompt execution
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -690,7 +690,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.004, defender-xdr, runas, applescript, hunting
 
 - **Detection hypothesis:** An explicit PowerShell `RunAs` request or AppleScript administrator-privilege clause can induce a user-facing elevation prompt and launch attacker-selected content with greater privilege.
@@ -749,7 +749,7 @@ DeviceProcessEvents
 > technique_name:: TCC Manipulation
 > query_name:: Direct modification of the macOS TCC database
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -760,7 +760,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, T1548.006, defender-xdr, macos, tcc, hunting
 
 - **Detection hypothesis:** Direct SQL writes to a macOS `TCC.db` access table may grant or alter privacy permissions outside the expected consent workflow.
@@ -820,7 +820,7 @@ DeviceProcessEvents
 > technique_name:: Additional Container Cluster Roles
 > query_name:: Kubernetes role binding grants a principal cluster access
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AKSAudit
 > asim_schemas:: None
 > data_connectors:: Azure Kubernetes Service diagnostic settings with the resource-specific AKSAudit table
@@ -831,7 +831,7 @@ DeviceProcessEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1098.006, aks, kubernetes, rbac, hunting
 
 - **Detection hypothesis:** A successful role-binding or cluster-role-binding write can grant a user, group, or service account additional Kubernetes permissions.
@@ -897,7 +897,7 @@ AKSAudit
 > technique_name:: Image File Execution Options Injection
 > query_name:: IFEO debugger or SilentProcessExit monitor configured
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -908,7 +908,7 @@ AKSAudit
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1546.012, defender-xdr, ifeo, registry, hunting
 
 - **Detection hypothesis:** Setting an IFEO debugger or SilentProcessExit monitor can cause an attacker-selected program to run when a targeted image starts or exits.
@@ -972,7 +972,7 @@ DeviceRegistryEvents
 > technique_name:: Process Hollowing
 > query_name:: Newly created process receives remote thread-context manipulation
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `DeviceEvents`, `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -983,7 +983,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt; validate ActionType availability before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, stealth, T1055.012, defender-xdr, process-hollowing, hunting
 
 - **Detection hypothesis:** Remote thread-context manipulation against a process created only minutes earlier is consistent with the suspended-process replacement stage of process hollowing.
@@ -1056,7 +1056,7 @@ ContextChanges
 > technique_name:: Token Impersonation/Theft
 > query_name:: Process crosses an unexpected parent security-principal boundary
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceProcessEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1067,7 +1067,7 @@ ContextChanges
 > schedule:: Interactive hunt; baseline legitimate token brokers before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, stealth, T1134.001, defender-xdr, access-token, hunting
 
 - **Detection hypothesis:** A process created under a security principal different from its non-broker parent may indicate that the parent duplicated, impersonated, or assigned another account's access token.
@@ -1135,7 +1135,7 @@ DeviceProcessEvents
 > technique_name:: Accessibility Features
 > query_name:: Accessibility executable IFEO debugger configured
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceRegistryEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1146,7 +1146,7 @@ DeviceProcessEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1546.008, defender-xdr, accessibility, ifeo, registry, hunting
 
 - **Detection hypothesis:** Setting an Image File Execution Options `Debugger` for a pre-logon accessibility executable can redirect its launch to attacker-selected code with SYSTEM privilege.
@@ -1209,7 +1209,7 @@ DeviceRegistryEvents
 > technique_name:: Systemd Timers
 > query_name:: System-scope systemd timer unit created or modified
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table `DeviceFileEvents`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1220,7 +1220,7 @@ DeviceRegistryEvents
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, execution, persistence, privilege-escalation, T1053.006, defender-xdr, systemd, timer, hunting
 
 - **Detection hypothesis:** Creation or modification of a `.timer` unit in a system-scope systemd directory can schedule repeated execution under a privileged service context.
@@ -1281,7 +1281,7 @@ DeviceFileEvents
 > technique_name:: SID-History Injection
 > query_name:: SID history added to an Active Directory account
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: None
 > data_connectors:: Windows Security Events via Azure Monitor Agent from domain controllers
@@ -1292,7 +1292,7 @@ DeviceFileEvents
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, stealth, T1134.005, securityevent, active-directory, sid-history, hunting
 
 - **Detection hypothesis:** Windows Security event 4765 is direct audit evidence that one or more historical SIDs were added to an Active Directory account and can expand that account's effective group access.
@@ -1351,7 +1351,7 @@ SecurityEvent
 > technique_name:: LSASS Driver
 > query_name:: New LSA package followed by a matching LSASS DLL load
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender tables `DeviceRegistryEvents`, `DeviceImageLoadEvents`, `DeviceFileCertificateInfo`
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1362,7 +1362,7 @@ SecurityEvent
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium-High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: mitre-attack, privilege-escalation, persistence, T1547.008, defender-xdr, lsass, lsa-package, image-load, hunting
 
 - **Detection hypothesis:** A newly added LSA authentication or security package whose DLL is later loaded by `lsass.exe` is strong mechanism evidence for persistent code loading inside the Local Security Authority.

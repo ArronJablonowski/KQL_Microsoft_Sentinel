@@ -193,6 +193,35 @@ SecurityEvent
 
 Source: [Scheduled analytics rules](https://learn.microsoft.com/en-us/azure/sentinel/scheduled-rules-overview), [Create analytics rules for solutions](https://learn.microsoft.com/en-us/azure/sentinel/isv/sentinel-analytic-rules-creation).
 
+### Defender portal custom-detection contract
+
+The repository queries remain hunting starters. Before promoting one through
+**Advanced Hunting → Create detection rule**, preserve the original event row
+needed by Defender:
+
+- return `Timestamp` or `TimeGenerated` as the alert time;
+- for Microsoft Defender for Endpoint data, also return the event's `DeviceId`
+  and `ReportId`;
+- for other native Defender tables, return `Timestamp` and `ReportId` from the
+  same event;
+- return at least one strong affected-asset identifier, such as `DeviceId`,
+  `AccountObjectId`, `AccountUpn`, or a supported mailbox identifier;
+- if Sentinel scoping is configured, project `SentinelScope_CF` so scoped
+  analysts can see the alert.
+
+Aggregations can preserve these values with `arg_max(Timestamp, *)` or an
+equivalent explicit projection. A custom detection can generate at most 150
+alerts each run, so make the output grain intentional.
+
+Continuous (NRT) eligibility is stricter than ordinary Advanced Hunting: one
+supported table, supported operators, and no joins, unions, `externaldata`, or
+comments. Sentinel-table eligibility and preview availability can vary by
+tenant; validate the rule in the portal rather than inferring eligibility from
+valid KQL alone. Sentinel workspace functions can be used interactively in
+Advanced Hunting but are not supported in custom detection rules.
+
+Source: [Defender custom detections](https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules), [Advanced Hunting custom functions](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-custom-functions).
+
 ### Entity mapping and custom details
 
 Entities connect alerts into incidents and investigation graphs. Prefer stable identifiers:
@@ -274,22 +303,30 @@ Source: [Sentinel watchlist queries](https://learn.microsoft.com/en-us/azure/sen
 Threat intelligence, UEBA, asset criticality, and identity risk can raise confidence but should not be the only event.
 
 ```kql
-let CriticalUsers =
+let PrioritizedUsers =
     IdentityInfo
-    | summarize arg_max(TimeGenerated, *) by AccountUPN
-    | where CriticalityLevel in~ ("High", "Critical")
-    | project AccountUPN, CriticalityLevel;
+    | summarize arg_max(Timestamp, *) by AccountUpn
+    | where isnotnull(CriticalityLevel)
+    | project AccountUpn, CriticalityLevel;
 SigninLogs
 | where TimeGenerated >= ago(1h)
 | where ResultType != 0
-| lookup kind=leftouter CriticalUsers
-    on $left.UserPrincipalName == $right.AccountUPN
+| lookup kind=leftouter PrioritizedUsers
+    on $left.UserPrincipalName == $right.AccountUpn
 | extend Priority = iff(isnotempty(CriticalityLevel), "Elevated", "Normal")
 | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName,
     ResultType, CriticalityLevel, Priority
 ```
 
 An IOC match or behavior score without corroborating activity is a lead, not proof of an ATT&CK technique.
+
+This Defender portal example intentionally mixes the unified Advanced Hunting
+`IdentityInfo` schema (`Timestamp`, `AccountUpn`, integer
+`CriticalityLevel`) with the Sentinel workspace `SigninLogs` schema
+(`TimeGenerated`, `UserPrincipalName`). Do not substitute the Log Analytics
+`IdentityInfo` fields without selecting that workspace contract.
+
+Source: [Advanced Hunting `IdentityInfo`](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-identityinfo-table), [Log Analytics `IdentityInfo`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/identityinfo).
 
 ## Validate deliberately
 

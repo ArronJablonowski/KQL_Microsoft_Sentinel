@@ -16,7 +16,7 @@
 > technique_name:: Data Encrypted for Impact
 > query_name:: High-rate file modification across many folders
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -27,7 +27,7 @@
 > schedule:: Manual hunt; 5m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Ransomware
 
 * Detection hypothesis: One process modifying or renaming a large number of files across many folders in minutes may be encrypting data for impact.
@@ -83,7 +83,7 @@ The hunt groups modification and rename events by initiating process and five-mi
 > technique_name:: Inhibit System Recovery
 > query_name:: Recovery, backup, or shadow-copy deletion command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -94,7 +94,7 @@ The hunt groups modification and rename events by initiating process and five-mi
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Recovery
 
 * Detection hypothesis: Commands that delete shadow copies, backup catalogs, restore points, or boot recovery settings can precede ransomware or destructive impact.
@@ -146,7 +146,7 @@ The query uses executable-specific combinations so generic mentions of backup or
 > technique_name:: Service Stop
 > query_name:: Burst of service-stop or disable commands
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -157,7 +157,7 @@ The query uses executable-specific combinations so generic mentions of backup or
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Service_Stop
 
 * Detection hypothesis: One account or parent process stopping or disabling several services quickly may be disrupting security, backup, database, or business operations.
@@ -217,7 +217,7 @@ The hunt selects explicit stop, disable, delete, or mask operations and flags th
 > technique_name:: Data Destruction
 > query_name:: Recursive deletion or secure-wipe command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -228,7 +228,7 @@ The hunt selects explicit stop, disable, delete, or mask operations and flags th
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Destruction
 
 * Detection hypothesis: Recursive deletion, secure overwrite, or broad filesystem deletion commands may be intentionally destroying local or mounted data.
@@ -280,7 +280,7 @@ The query requires destructive combinations of utility and switch rather than ma
 > technique_name:: Disk Structure Wipe
 > query_name:: Raw-disk or partition-table wipe command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -291,7 +291,7 @@ The query requires destructive combinations of utility and switch rather than ma
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Disk_Wipe
 
 * Detection hypothesis: Commands that clean partition tables, zero raw block devices, remove filesystem signatures, or clear disks can destroy disk structure and prevent boot or recovery.
@@ -342,7 +342,7 @@ The hunt uses tool-specific combinations that identify partition removal, signat
 > technique_name:: System Shutdown/Reboot
 > query_name:: Forced or remote shutdown command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -353,7 +353,7 @@ The hunt uses tool-specific combinations that identify partition removal, signat
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Shutdown
 
 * Detection hypothesis: Forced, immediate, or remote shutdown commands outside maintenance windows may be intended to interrupt availability or conceal activity.
@@ -404,7 +404,7 @@ The query matches platform shutdown tools only when their command lines request 
 > technique_name:: Account Access Removal
 > query_name:: User deletion or account disabling in Microsoft Entra ID
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: AuditLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft Entra ID
@@ -415,7 +415,7 @@ The query matches platform shutdown tools only when their command lines request 
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Entra_ID
 
 * Detection hypothesis: Deleting a user or changing account-enabled properties to block access can be used to disrupt responders, administrators, or business users.
@@ -468,7 +468,7 @@ The workspace query filters user-management operations, extracts the actor and t
 > technique_name:: Compute Hijacking
 > query_name:: Cryptocurrency miner process or pool argument
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -479,7 +479,7 @@ The workspace query filters user-management operations, extracts the actor and t
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Cryptomining
 
 * Detection hypothesis: Miner binaries or command lines containing pool protocols, wallet options, or miner-specific flags can reveal unauthorized compute consumption.
@@ -526,7 +526,7 @@ The query combines recognizable miner filenames with mining-pool schemes and com
 > technique_name:: Direct Network Flood
 > query_name:: Extreme packet or session volume to one destination
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, IDS, or endpoint source
@@ -537,7 +537,7 @@ The query combines recognizable miner filenames with mining-pool schemes and com
 > schedule:: 5m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, ASIM, Network_Flood
 
 * Detection hypothesis: Extreme packet or connection volume from one or more directly observed sources to one destination and port can indicate a direct network flood.
@@ -593,7 +593,7 @@ The query coalesces normalized packet or event counts and aggregates direct traf
 > technique_name:: Lifecycle-Triggered Deletion
 > query_name:: New caller changes an Azure Storage lifecycle policy
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureActivity
 > asim_schemas:: None
 > data_connectors:: Azure Activity
@@ -604,7 +604,7 @@ The query coalesces normalized packet or event counts and aggregates direct traf
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Lifecycle_Deletion, Azure_Storage
 
 * Detection hypothesis: A caller with no recent history of changing Azure Storage lifecycle management policies may be introducing a rule that automatically deletes current blobs, versions, snapshots, or log data.
@@ -684,7 +684,7 @@ The query identifies successful lifecycle-policy write operations, establishes e
 > technique_name:: Cloud Service Hijacking
 > query_name:: Azure OpenAI usage metric spike above resource baseline
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureMetrics
 > asim_schemas:: None
 > data_connectors:: Azure Monitor diagnostic settings exporting Microsoft.CognitiveServices account metrics to the workspace
@@ -695,7 +695,7 @@ The query identifies successful lifecycle-policy write operations, establishes e
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Cloud_Service_Hijacking, Azure_OpenAI
 
 * Detection hypothesis: A sudden many-fold increase in Azure OpenAI request or token consumption can indicate that a stolen key, token, workload identity, or exposed endpoint is being used for resource-intensive model access.
@@ -768,7 +768,7 @@ The query builds hourly request and token totals for each cognitive-services res
 > technique_name:: Stored Data Manipulation
 > query_name:: High-impact DML burst in Azure SQL audit records
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: AzureDiagnostics
 > asim_schemas:: None
 > data_connectors:: Azure SQL diagnostic settings with SQL auditing
@@ -779,7 +779,7 @@ The query builds hourly request and token totals for each cognitive-services res
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Stored_Data_Manipulation, Azure_SQL
 
 * Detection hypothesis: A principal or client rapidly changing many rows, statements, database objects, or databases can indicate manipulation of stored business data to disrupt operations or alter outcomes.
@@ -850,7 +850,7 @@ After safely projecting SQL audit fields, the query selects permission-authorize
 > technique_name:: Email Bombing
 > query_name:: Extreme inbound message and sender diversity at one mailbox
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -861,7 +861,7 @@ After safely projecting SQL audit fields, the query selects permission-authorize
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Email_Bombing, Mailbox_Flood
 
 * Detection hypothesis: Hundreds of inbound messages from many unrelated senders, domains, and content clusters reaching one mailbox in minutes can overwhelm the target and conceal legitimate security or business mail.
@@ -925,7 +925,7 @@ The hunt restricts the population to messages delivered to the mailbox or junk f
 > technique_name:: SMS Pumping
 > query_name:: High-rate successful Azure Communication Services SMS sends
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: ACSSMSIncomingOperations
 > asim_schemas:: None
 > data_connectors:: Azure Communication Services diagnostic settings with SMS operational logs
@@ -936,7 +936,7 @@ The hunt restricts the population to messages delivered to the mailbox or junk f
 > schedule:: Interactive hunt only; create a frequency-bounded scheduled variant after validating log latency, campaign patterns, and thresholds
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, SMS_Pumping, Azure_Communication_Services
 
 * Detection hypothesis: A caller rapidly submitting many successfully processed SMS send operations, especially across several recipient countries, can indicate automated abuse of a messaging workflow for SMS pumping.
@@ -996,7 +996,7 @@ The hunt limits the population to successful SMS send API operations and measure
 > technique_name:: Reflection Amplification
 > query_name:: Azure DDoS mitigation report classifies UDP reflection
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: AzureDiagnostics
 > asim_schemas:: None
 > data_connectors:: Azure DDoS Protection diagnostic settings with mitigation reports
@@ -1007,7 +1007,7 @@ The hunt limits the population to successful SMS send API operations and measure
 > schedule:: Interactive hunt only; create a frequency-bounded scheduled variant after confirming diagnostic-log latency and incident deduplication
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, DDoS, Reflection_Amplification, Azure_DDoS_Protection
 
 * Detection hypothesis: An Azure DDoS mitigation report whose attack-vector or drop-reason breakdown includes UDP reflection indicates that a protected public IP received traffic classified by the mitigation service as a reflection attack.
@@ -1071,7 +1071,7 @@ The query selects DDoS mitigation reports, safely extracts their service-specifi
 > technique_name:: Internal Defacement
 > query_name:: Web-content change on a tagged internal web server
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceInfo, DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1082,7 +1082,7 @@ The query selects DDoS mitigation reports, safely extracts their service-specifi
 > schedule:: Interactive hunt only; create a frequency-bounded custom-detection variant after deployment allowlisting and tag validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, Internal_Defacement, Web_Content
 
 * Detection hypothesis: Creation, modification, or rename of renderable web content beneath a web root on a tenant-tagged internal web server can indicate unauthorized alteration of an intranet or internal application interface.
@@ -1150,7 +1150,7 @@ The hunt builds a latest-state inventory from an explicit internal-web-server ta
 > technique_name:: External Defacement
 > query_name:: Web-content change on an internet-facing web server
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceInfo, DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1161,7 +1161,7 @@ The hunt builds a latest-state inventory from an explicit internal-web-server ta
 > schedule:: Interactive hunt only; create a frequency-bounded custom-detection variant after deployment allowlisting and inventory validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Defender_XDR, MITRE/Impact, External_Defacement, Web_Content
 
 * Detection hypothesis: Creation, modification, or rename of renderable content beneath a web root on a public web server can indicate unauthorized alteration of an internet-visible site.
@@ -1230,7 +1230,7 @@ The query selects latest-state devices explicitly tagged as external web servers
 > technique_name:: Bandwidth Hijacking
 > query_name:: Sustained extreme outbound bandwidth from one source
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, proxy, or endpoint source with byte counts
@@ -1241,7 +1241,7 @@ The query selects latest-state devices explicitly tagged as external web servers
 > schedule:: Interactive hunt only; create a frequency-bounded scheduled variant after byte-semantics and workload baselines are validated
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, ASIM, Bandwidth_Hijacking, Resource_Hijacking
 
 * Detection hypothesis: A source sustaining at least ten GiB of successful outbound traffic in three or more fifteen-minute intervals within an hour may be lending its bandwidth to proxyware, a botnet, torrent seeding, or broad scanning.
@@ -1317,7 +1317,7 @@ The hunt requires successful outbound sessions with observed source bytes, ident
 > technique_name:: OS Exhaustion Flood
 > query_name:: Repeated Windows TCP/IP ephemeral-port exhaustion events
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Event
 > asim_schemas:: None
 > data_connectors:: Azure Monitor Agent data collection rule for Windows System events
@@ -1328,7 +1328,7 @@ The hunt requires successful outbound sessions with observed source bytes, ident
 > schedule:: Interactive hunt only; create a frequency-bounded scheduled variant after confirming event collection and host-specific thresholds
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Endpoint_DoS, OS_Exhaustion, Windows_TCPIP
 
 * Detection hypothesis: Repeated Windows System events 4227 or 4231 from the TCP/IP provider indicate that a host is exhausting locally available connection endpoints and may be losing the ability to establish new network connections.
@@ -1386,7 +1386,7 @@ The hunt selects the two Windows System event IDs Microsoft identifies as clear 
 > technique_name:: Disk Content Wipe
 > query_name:: Explicit whole-disk or volume wipe command
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: None; Defender table DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -1397,7 +1397,7 @@ The hunt selects the two Windows System event IDs Microsoft identifies as clear 
 > schedule:: Interactive hunt only; create a short event-time-bounded rule after approved provisioning and maintenance workflows are modeled
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Disk_Wipe, Clear_Disk, Wipefs, Block_Device, Destructive_Command
 
 * Detection hypothesis: A process launched with a utility-and-argument combination that performs a full volume format, secure device erase, destructive write test, or whole-device sector discard may represent destructive disk content wiping.
@@ -1494,7 +1494,7 @@ The hunt binds known storage utilities to content-erasing switches and concrete 
 > technique_name:: Service Exhaustion Flood
 > query_name:: Burst of IIS concurrency or request-queue exhaustion responses
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: W3CIISLog
 > asim_schemas:: None
 > data_connectors:: Azure Monitor Agent data collection rule for IIS logs
@@ -1505,7 +1505,7 @@ The hunt binds known storage utilities to content-erasing switches and concrete 
 > schedule:: Interactive hunt only; derive per-site thresholds and add a cadence-plus-ingestion-delay final filter before scheduled-rule conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Impact, Endpoint_DoS, Service_Exhaustion, IIS, HTTP_503
 
 * Detection hypothesis: A short burst of IIS 503.2, 503.3, or 503.4 responses establishes that concurrent-request, ASP.NET queue, or FastCGI queue capacity was exhausted and may reflect a service-exhaustion flood.

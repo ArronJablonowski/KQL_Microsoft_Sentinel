@@ -16,7 +16,7 @@
 > technique_name:: Exfiltration to Cloud Storage
 > query_name:: Large upload to a cloud-storage service
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: Microsoft Sentinel ASIM Web Session-compatible web proxy, firewall, or endpoint source
@@ -27,7 +27,7 @@
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Cloud_Storage
 
 * Detection hypothesis: A source uploading a large volume to consumer or public cloud-storage endpoints can represent data exfiltration outside managed repositories.
@@ -92,7 +92,7 @@ The hunt resolves the destination from an absolute URL or ASIM host fields, appl
 > technique_name:: Exfiltration Over Bluetooth
 > query_name:: Staged archive followed by a Bluetooth transfer utility
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceFileEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -103,7 +103,7 @@ The hunt resolves the destination from an absolute URL or ASIM host fields, appl
 > schedule:: Interactive hunt only; validate utility names, direction, and file-size coverage before scheduling
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Bluetooth, File_Transfer, Staging
 
 * Detection hypothesis: Creation of a nontrivial archive followed shortly by a Bluetooth Object Exchange or File Transfer utility on the same endpoint can indicate data staged and moved over Bluetooth.
@@ -198,7 +198,7 @@ The query builds a set of archives at least 1 MB in size, builds a set of Blueto
 > technique_name:: Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
 > query_name:: Command-line file upload over HTTPS or SCP
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -209,7 +209,7 @@ The query builds a set of archives at least 1 MB in size, builds a set of Blueto
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, HTTPS, SCP, Asymmetric_Encryption
 
 * Detection hypothesis: An explicit command-line file upload through HTTPS or an SCP remote destination can move staged data over a protocol whose authentication or key establishment uses asymmetric cryptography.
@@ -275,7 +275,7 @@ The hunt requires protocol-appropriate upload semantics: curl upload-file option
 > technique_name:: Exfiltration Over Symmetric Encrypted Non-C2 Protocol
 > query_name:: Inline symmetric encryption combined with a transfer primitive
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender for Endpoint
@@ -286,7 +286,7 @@ The hunt requires protocol-appropriate upload semantics: curl upload-file option
 > schedule:: Interactive hunt
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Symmetric_Encryption, AES, Transfer
 
 * Detection hypothesis: An inline shell or script command that both applies explicit symmetric encryption and invokes an outbound upload or socket primitive can indicate encrypted exfiltration over a separate protocol.
@@ -361,7 +361,7 @@ The query uses interpreter-specific combinations: .NET AES plus PowerShell trans
 > technique_name:: Exfiltration to Code Repository
 > query_name:: Upload to a code-hosting repository or API
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: Microsoft Sentinel ASIM Web Session-compatible web proxy, firewall, or endpoint source
@@ -372,7 +372,7 @@ The query uses interpreter-specific combinations: .NET AES plus PowerShell trans
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Code_Repository
 
 * Detection hypothesis: Web uploads to public code-hosting APIs or repository endpoints from unusual users, systems, or processes may move proprietary data outside controlled repositories.
@@ -434,7 +434,7 @@ The query resolves the destination from absolute or relative-URL ASIM records, a
 > technique_name:: Exfiltration Over Webhook
 > query_name:: Repeated posts to public webhook services
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: Microsoft Sentinel ASIM Web Session-compatible web proxy, firewall, or endpoint source
@@ -445,7 +445,7 @@ The query resolves the destination from absolute or relative-URL ASIM records, a
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Webhook
 
 * Detection hypothesis: Automated POST requests to public webhook endpoints can transmit collected data through services commonly allowed by web controls.
@@ -512,7 +512,7 @@ The hunt resolves the destination from absolute or relative-URL ASIM records, re
 > technique_name:: Exfiltration Over Unencrypted Non-C2 Protocol
 > query_name:: Large outbound transfer over a cleartext protocol
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, proxy, or endpoint source
@@ -523,7 +523,7 @@ The hunt resolves the destination from absolute or relative-URL ASIM records, re
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Cleartext
 
 * Detection hypothesis: A large outbound byte volume over FTP, TFTP, HTTP, or SMTP to an external destination can represent data exfiltration through a cleartext non-C2 channel.
@@ -579,7 +579,7 @@ The query limits successful ASIM-normalized outbound sessions to selected cleart
 > technique_name:: Scheduled Transfer
 > query_name:: Recurring large transfer at a narrow hour range
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, or endpoint source
@@ -590,7 +590,7 @@ The query limits successful ASIM-normalized outbound sessions to selected cleart
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Scheduled
 
 * Detection hypothesis: Large transfers recurring on several days within one or two UTC hours to the same destination can indicate scheduled exfiltration.
@@ -650,7 +650,7 @@ The hunt keeps successful outbound transfers of at least ten megabytes to extern
 > technique_name:: Data Transfer Size Limits
 > query_name:: Repeated nearly uniform outbound transfer sizes
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data)
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: Microsoft Sentinel ASIM Network Session-compatible firewall, flow, or endpoint source
@@ -661,7 +661,7 @@ The hunt keeps successful outbound transfers of at least ten megabytes to extern
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, ASIM, Chunking
 
 * Detection hypothesis: Many outbound sessions with nearly identical nontrivial byte counts to one destination may reflect data divided into fixed-size chunks.
@@ -720,7 +720,7 @@ The query measures count, mean, and standard deviation of source bytes and flags
 > technique_name:: Exfiltration over USB
 > query_name:: Archive or document files created after USB mount
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceEvents, DeviceFileEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -731,7 +731,7 @@ The query measures count, mean, and standard deviation of source bytes and flags
 > schedule:: Manual hunt; 15m custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, USB
 
 * Detection hypothesis: Creation of archives or business documents on a removable drive shortly after it is mounted can indicate physical-media exfiltration.
@@ -799,7 +799,7 @@ The hunt parses mounted-drive metadata, joins later file creation on the same en
 > technique_name:: Automated Exfiltration
 > query_name:: Command-line bulk upload or synchronization
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -810,7 +810,7 @@ The hunt parses mounted-drive metadata, joins later file creation on the same en
 > schedule:: Manual hunt; 1h custom-detection candidate after validation
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Automation
 
 * Detection hypothesis: Command-line synchronization or recursive upload tools pointed at cloud, object-storage, or web destinations can automate exfiltration of directory trees.
@@ -862,7 +862,7 @@ The query selects cross-platform upload and synchronization tools only when thei
 > technique_name:: Traffic Duplication
 > query_name:: Concurrent flow pairs with near-identical byte and packet counts
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: ASIM Network Session-compatible NetFlow, network-tap, firewall, or cloud-flow source with byte and packet counts
@@ -873,7 +873,7 @@ The query selects cross-platform upload and synchronization tools only when thei
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Traffic_Duplication, ASIM
 
 * Detection hypothesis: Two large flows from the same source during the same minute with nearly identical byte and packet counts but different destinations can indicate traffic mirroring to an adversary-controlled collector.
@@ -944,7 +944,7 @@ The query aggregates sufficiently large ASIM-normalized outbound flow records pe
 > technique_name:: Exfiltration Over C2 Channel
 > query_name:: Established low-volume channel followed by an outbound byte surge
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel Log Analytics; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: Source-dependent through _Im_NetworkSession
 > asim_schemas:: Network Session
 > data_connectors:: ASIM Network Session-compatible firewall, flow, proxy, or endpoint source with byte counts
@@ -955,7 +955,7 @@ The query aggregates sufficiently large ASIM-normalized outbound flow records pe
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, C2_Channel, ASIM
 
 * Detection hypothesis: A source-destination pair that maintains recurring low-volume communications and then sends a large outbound payload may be reusing its command channel to exfiltrate collected data.
@@ -1027,7 +1027,7 @@ The historical branch finds ASIM-normalized outbound source-destination channels
 > technique_name:: Transfer Data to Cloud Account
 > query_name:: Burst of anonymous or external cloud-sharing grants
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: OfficeActivity
 > asim_schemas:: None
 > data_connectors:: Microsoft 365
@@ -1038,7 +1038,7 @@ The historical branch finds ASIM-normalized outbound source-destination channels
 > schedule:: 1h
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Cloud_Account, External_Sharing
 
 * Detection hypothesis: A user rapidly granting anonymous, guest, partner, or outside-domain access to many SharePoint or OneDrive objects can move data to an adversary-controlled account without a conventional external network transfer.
@@ -1110,7 +1110,7 @@ The hunt selects successful cloud-sharing operations, classifies anonymous, gues
 > technique_name:: Exfiltration to Text Storage Sites
 > query_name:: Categorized text-storage upload burst
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; scheduled-rule-capable after tenant validation
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); scheduled-rule-capable after tenant validation
 > sentinel_tables:: Source-dependent through _Im_WebSession
 > asim_schemas:: Web Session
 > data_connectors:: ASIM Web Session-compatible proxy or web-security gateway with URL category and request-body bytes
@@ -1121,7 +1121,7 @@ The hunt selects successful cloud-sharing operations, classifies anonymous, gues
 > schedule:: 15m
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: KQL, Sentinel, MITRE/Exfiltration, Text_Storage, ASIM
 
 * Detection hypothesis: Repeated POST, PUT, or PATCH requests carrying nontrivial content to sites classified by the organization's web gateway as paste, text-storage, or code-snippet services can indicate data exfiltration.

@@ -16,7 +16,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > technique_name:: Spearphishing Attachment
 > query_name:: Inbound active-content attachment campaign
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailAttachmentInfo, EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -27,7 +27,7 @@ Every example is a **Hunting starter** with status **Syntax reviewed; tenant val
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing, attachment, Defender XDR
 
 **Detection hypothesis:** An inbound message carrying script-capable, macro-capable, archive, shortcut, or disk-image content—especially from a first-contact sender or with a threat verdict—may be an initial-access spearphish.
@@ -109,7 +109,7 @@ The hunt selects higher-risk attachment types, joins them to inbound message con
 > technique_name:: Spearphishing Link
 > query_name:: First-contact or authentication-failing link campaign
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailUrlInfo, EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -120,7 +120,7 @@ The hunt selects higher-risk attachment types, joins them to inbound message con
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing, URL, Defender XDR
 
 **Detection hypothesis:** Inbound messages from a first-contact sender, with failed mail authentication or an existing threat verdict, and carrying the same URL domain to several recipients may be a spearphishing-link campaign.
@@ -196,7 +196,7 @@ The query narrows inbound link-bearing mail to first-contact, threat-tagged, or 
 > technique_name:: Spearphishing via Service
 > query_name:: New public-mail sender targets a role cluster
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR email
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR email
 > sentinel_tables:: EmailEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -207,7 +207,7 @@ The query narrows inbound link-bearing mail to first-contact, threat-tagged, or 
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Low
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, phishing via service, public mail, contextual
 
 **Detection hypothesis:** A first-contact account on a public email service reaching several employees with repeated subjects and links or attachments may represent spearphishing delivered through a third-party service.
@@ -273,7 +273,7 @@ The query selects first-contact messages from common public-mail domains with pa
 > technique_name:: Exploit Public-Facing Application
 > query_name:: Exploit-shaped web requests at the perimeter
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; public web perimeter
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); public web perimeter
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Web Session when available
 > data_connectors:: CEF via AMA from WAF, reverse proxy, IDS, or IPS
@@ -284,7 +284,7 @@ The query selects first-contact messages from common public-mail domains with pa
 > schedule:: Every 15 minutes over 1 hour
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, public-facing application, exploit, WAF
 
 **Detection hypothesis:** Requests carrying traversal, command-injection, JNDI, shell, or suspicious interpreter strings may represent attempts to exploit an internet-facing application.
@@ -352,7 +352,7 @@ The query creates a normalized evidence string from request, activity, and messa
 > technique_name:: External Remote Services
 > query_name:: First-seen public source reaches an allowed remote service
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; remote-access perimeter
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); remote-access perimeter
 > sentinel_tables:: CommonSecurityLog
 > asim_schemas:: Network Session
 > data_connectors:: CEF via AMA from VPN, firewall, secure access gateway, or remote-access appliance
@@ -363,7 +363,7 @@ The query creates a normalized evidence string from request, activity, and messa
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, remote services, first seen, perimeter
 
 **Detection hypothesis:** An allowed connection from a public source not seen with the same target service during the previous two weeks may represent initial access through VPN, SSH, RDP, or another remote service.
@@ -430,7 +430,7 @@ The query learns allowed source/target/port combinations from a 13-day baseline,
 > technique_name:: Cloud Accounts
 > query_name:: Novel source for a risky successful cloud sign-in
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID
 > sentinel_tables:: SigninLogs
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Microsoft Entra ID; Microsoft Entra ID Protection recommended
@@ -441,7 +441,7 @@ The query learns allowed source/target/port combinations from a 13-day baseline,
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, valid accounts, cloud account, Entra ID
 
 **Detection hypothesis:** A successful medium- or high-risk sign-in from a source not used by that account in the previous two weeks can indicate initial access with stolen cloud credentials.
@@ -513,7 +513,7 @@ The query removes account/IP pairs seen in the historical period from recent suc
 > technique_name:: Domain Accounts
 > query_name:: New source performs remote domain logon
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows Security logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows Security logs
 > sentinel_tables:: SecurityEvent
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Windows Security Events via AMA
@@ -524,7 +524,7 @@ The query removes account/IP pairs seen in the historical period from recent suc
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, valid accounts, domain account, Windows logon
 
 **Detection hypothesis:** A domain user authenticating successfully through a remote-interactive or network logon from a source never seen for that account may indicate initial access with valid credentials.
@@ -591,7 +591,7 @@ The hunt learns historical account/source pairs for successful remote-capable lo
 > technique_name:: Drive-by Compromise
 > query_name:: Browser spawns an execution proxy or script host
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Defender XDR endpoint
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Defender XDR endpoint
 > sentinel_tables:: DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -602,7 +602,7 @@ The hunt learns historical account/source pairs for successful remote-capable lo
 > schedule:: Every 1 hour over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, drive-by compromise, browser child process, endpoint
 
 **Detection hypothesis:** A browser directly creating a script host, command interpreter, or system-binary execution proxy may indicate code execution after malicious web content or a browser exploit.
@@ -664,7 +664,7 @@ The query filters recent process events to browser parents and a focused set of 
 > technique_name:: Trusted Relationship
 > query_name:: First-seen successful cross-tenant application access
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Entra ID
 > sentinel_tables:: SigninLogs
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Microsoft Entra ID
@@ -675,7 +675,7 @@ The query filters recent process events to browser parents and a focused set of 
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, trusted relationship, cross tenant, Entra ID, conditional
 
 **Detection hypothesis:** A successful cross-tenant identity accessing an application through a home-tenant, user, and application relationship not observed in the previous two weeks may represent initial access through a compromised partner or service-provider trust.
@@ -750,7 +750,7 @@ The query learns successful home-tenant, user, and application triples from the 
 > technique_name:: Hardware Additions
 > query_name:: First-seen plug-and-play hardware on an endpoint
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR Advanced Hunting
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -761,7 +761,7 @@ The query learns successful home-tenant, user, and application triples from the 
 > schedule:: Interactive hunt only; externalize baseline/state and bound the active window before custom-detection conversion
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, hardware addition, plug and play, Defender XDR, conditional telemetry
 
 **Detection hypothesis:** Plug-and-play hardware whose instance identifier has not appeared on the endpoint in the prior month may represent an unauthorized network, input, storage, or emulation device used to establish access.
@@ -847,7 +847,7 @@ The hunt derives the best available stable hardware key from Defender's dynamic 
 > technique_name:: Wi-Fi Networks
 > query_name:: First-seen manual or weakly protected wireless network
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows WLAN event logs
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows WLAN event logs
 > sentinel_tables:: WindowsEvent
 > asim_schemas:: None
 > data_connectors:: Azure Monitor Agent data collection rule for Microsoft-Windows-WLAN-AutoConfig/Operational
@@ -858,7 +858,7 @@ The hunt derives the best available stable hardware key from Defender's dynamic 
 > schedule:: Interactive hunt; reduce the baseline to 14d or externalize it before scheduled-rule use
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, Wi-Fi, WLAN AutoConfig, WindowsEvent, conditional telemetry
 
 **Detection hypothesis:** A managed endpoint successfully connecting to a previously unseen wireless network through a manual or weakly protected profile can indicate initial access through an unauthorized or adversary-controlled access point.
@@ -937,7 +937,7 @@ The query learns endpoint/SSID pairs from the historical period, selects recent 
 > technique_name:: Spearphishing Voice
 > query_name:: Reported Teams call followed by a novel successful sign-in
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Microsoft Teams audit; Microsoft Entra ID
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Microsoft Teams audit; Microsoft Entra ID
 > sentinel_tables:: OfficeActivity, SigninLogs
 > asim_schemas:: None
 > data_connectors:: Microsoft 365; Office 365 Teams; Microsoft Entra ID
@@ -948,7 +948,7 @@ The query learns endpoint/SSID pairs from the historical period, selects recent 
 > schedule:: Every 1 hour over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, vishing, Teams, novel sign-in, conditional telemetry
 
 **Detection hypothesis:** A user-reported Teams call temporally associated with a successful sign-in from an IP not previously used by that account can indicate voice phishing that obtained credentials or induced an authentication action.
@@ -1046,7 +1046,7 @@ The query extracts the documented concern fields from the connector's dynamic ex
 > technique_name:: Local Accounts
 > query_name:: New source performs a remote local-account logon
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows Security logs; Microsoft Sentinel watchlists
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows Security logs; Microsoft Sentinel watchlists
 > sentinel_tables:: SecurityEvent, Watchlist
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Windows Security Events via AMA; Microsoft Sentinel watchlists
@@ -1057,7 +1057,7 @@ The query extracts the documented concern fields from the connector's dynamic ex
 > schedule:: Every 1 hour; 14-day baseline with a 90-minute active window
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, valid accounts, local account, initial access, internet-facing host, public IPv4, Windows
 
 **Detection hypothesis:** A successful network or remote-interactive logon from a globally routable IPv4 source to an explicitly inventoried internet-facing Windows host, using an account local to that host from a source not previously observed for the account and host, may indicate initial access with local credentials.
@@ -1168,7 +1168,7 @@ The query identifies local accounts from the target-domain/host relationship, re
 > technique_name:: Default Accounts
 > query_name:: New remote source uses an inventoried default account
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Sentinel workspace; Windows Security logs; Microsoft Sentinel watchlists
+> surfaces:: Microsoft Defender portal Advanced Hunting (Microsoft Sentinel workspace data); Windows Security logs; Microsoft Sentinel watchlists
 > sentinel_tables:: SecurityEvent, Watchlist
 > asim_schemas:: Authentication when normalized as an alternative
 > data_connectors:: Windows Security Events via AMA; Microsoft Sentinel watchlists
@@ -1179,7 +1179,7 @@ The query identifies local accounts from the target-domain/host relationship, re
 > schedule:: Every 1 hour; 14-day baseline with a 90-minute active window
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: High
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, valid accounts, default account, initial access, exact asset inventory, public IPv4, watchlist, remote logon
 
 **Detection hypothesis:** A successful remote-capable logon from a globally routable IPv4 source to an exact internet-facing Windows asset/account pair inventoried as vendor-, product-, or organization-default may indicate initial access using credentials for that default account.
@@ -1301,7 +1301,7 @@ The query requires exact host membership in the internet-facing inventory, an ex
 > technique_name:: Replication Through Removable Media
 > query_name:: Same executable runs from one USB drive on multiple devices
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR advanced hunting; Microsoft Sentinel in the Defender portal
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data)
 > sentinel_tables:: DeviceEvents, DeviceProcessEvents
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR
@@ -1312,7 +1312,7 @@ The query requires exact host membership in the internet-facing inventory, an ex
 > schedule:: Daily over 7 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, removable media, USB, cross-device execution, MDE
 
 **Detection hypothesis:** The same executable hash running directly from the most recently mounted instance of a removable drive with the same reported serial number on multiple endpoints may represent malware delivered or propagated through removable media.
@@ -1406,7 +1406,7 @@ The query parses the documented USB mount payload, forms candidate same-device a
 > technique_name:: Compromise Software Supply Chain
 > query_name:: Novel suspicious child written by an exact inventoried updater and executed across devices
 > query_kind:: Hunting starter
-> surfaces:: Microsoft Defender XDR advanced hunting; Microsoft Sentinel watchlists
+> surfaces:: Microsoft Defender portal Advanced Hunting (Defender XDR data); Microsoft Sentinel watchlist enrichment
 > sentinel_tables:: DeviceFileEvents, DeviceProcessEvents, DeviceFileCertificateInfo, Watchlist
 > asim_schemas:: None
 > data_connectors:: Microsoft Defender XDR; Microsoft Sentinel watchlists
@@ -1417,7 +1417,7 @@ The query parses the documented USB mount payload, forms candidate same-device a
 > schedule:: Daily over 14 days
 > validation_status:: Syntax reviewed; tenant validation required
 > confidence_level:: Medium
-> last_reviewed:: 2026-08-06
+> last_reviewed:: 2026-09-16
 > tags:: Hunting starter, ATT&CK v19.2, software supply chain, exact updater identity, updater file write, first execution, signer hash mismatch, fan-out, watchlist, conditional telemetry
 
 **Detection hypothesis:** An updater matched by exact parent SHA-1 and folder path that writes a previously unseen child hash which then executes on several devices with confirmed untrusted signing state or an exact signer-hash mismatch may indicate tampering in a software update or distribution chain.
